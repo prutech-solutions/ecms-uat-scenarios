@@ -1,215 +1,1269 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>ECMS UAT Test Scenarios &mdash; All Modules</title>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECMS FCC UAT scripts</title>
+<meta name="claude:search" content="User acceptance test scripts for the ECMS early childhood system, Family Child Care Network release. Test scenarios by module, each with an ID, the user to sign in as, test data and expected result, plus a chart of scenarios per module. Green and pink checklist layout.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#16325c;--head:#0B2545;--muted:#5c6b82;--link:#1657CE;--line:#e5e9f0;--navy:#0B2545;--accent:#1657CE;--soft:#f3f7fc;}
-*{box-sizing:border-box;}
-body{margin:0;color:var(--ink);background:#fff;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.6;font-size:15.5px;}
-a{color:var(--link);text-decoration:none;}
-.topbar{position:sticky;top:0;z-index:10;box-shadow:0 1px 0 var(--line);}
-.tb-top{background:#fff;border-bottom:1px solid var(--line);} .tb-top .in{max-width:1180px;margin:0 auto;padding:14px 32px;display:flex;align-items:center;gap:12px;}
-.doe-logo{display:flex;align-items:baseline;gap:1px;font-weight:800;font-size:20px;}
-.doe-logo b:nth-child(1){color:#0072CE;} .doe-logo b:nth-child(2){color:#F5A623;} .doe-logo b:nth-child(3){color:#00A65A;}
-.doe-sub{color:var(--muted);font-size:12.5px;padding-left:10px;border-left:1px solid var(--line);}
-.tb-bottom{background:var(--navy);} .tb-bottom .in{max-width:1180px;margin:0 auto;padding:10px 32px;display:flex;align-items:center;gap:22px;}
-.ecms-brand{color:#fff;font-weight:700;font-size:15px;}
-.topnav{display:flex;gap:24px;} .topnav a{color:#cfe0fb;font-weight:600;font-size:13.5px;}
-.wrap{max-width:1180px;margin:0 auto;padding:8px 32px 60px;}
-.hero{background:linear-gradient(135deg,#0B2545,#1657CE);color:#fff;border-radius:14px;padding:32px 36px;margin:22px 0 6px;}
-.hero h1{color:#fff;margin:0 0 8px;font-size:30px;} .hero p{color:#e3edfb;margin:0;font-size:15.5px;max-width:820px;}
-.statbar{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0 6px;}
-.stat{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fff;}
-.stat .n{font-size:24px;font-weight:800;color:var(--head);line-height:1;} .stat .t{font-size:12.5px;color:var(--muted);margin-top:6px;}
-h2{font-size:22px;color:var(--head);font-weight:700;margin:36px 0 6px;padding-bottom:8px;border-bottom:1px solid var(--line);}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0;}
-.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;padding:20px 22px;background:#fff;color:var(--ink);transition:.15s;}
-.card:hover{box-shadow:0 8px 22px rgba(11,37,69,.10);border-color:#c9dcf7;transform:translateY(-2px);text-decoration:none;}
-.card .k{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--accent);font-weight:700;}
-.card h3{margin:6px 0 8px;font-size:17px;color:var(--head);}
-.card p{margin:0 0 14px;color:var(--muted);font-size:13.5px;flex:1;}
-.chip{font-size:11.5px;font-weight:600;color:var(--navy);background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:3px 10px;}
-.card .open{margin-top:6px;font-weight:700;color:var(--accent);font-size:13.5px;}
-.callout{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:14px 18px;margin:18px 0;}
-.flow{display:flex;align-items:stretch;gap:10px;margin:22px 0 6px;overflow-x:auto;padding-bottom:4px;}
-.flow-stage{flex:1 1 0;min-width:190px;border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff;}
-.flow-stage .fnum{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:800;margin-right:8px;}
-.flow-stage h4{margin:0 0 4px;font-size:15px;color:var(--head);display:flex;align-items:center;}
-.flow-stage .fsub{font-size:12px;color:var(--muted);margin:0 0 10px;}
-.flow-stage ul{margin:0;padding:0;list-style:none;}
-.flow-stage li{font-size:13px;padding:5px 0;border-top:1px solid var(--line);color:var(--ink);}
-.flow-stage li:first-child{border-top:none;}
-.flow-arrow{flex:0 0 auto;display:flex;align-items:center;color:var(--muted);font-size:22px;padding:0 2px;}
-@media (max-width:900px){.flow{flex-direction:column;}.flow-arrow{transform:rotate(90deg);justify-content:center;padding:2px 0;}}
-.site-footer{background:var(--navy);color:#fff;margin-top:48px;}
-.ft-in{max-width:1180px;margin:0 auto;padding:22px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;}
-.ft-left b{font-size:14px;} .ft-left div{color:#B9C7E3;font-size:12.5px;margin-top:4px;}
-.ft-nav a{color:#fff;font-size:13px;}
-@media (max-width:900px){.cards,.statbar{grid-template-columns:1fr;}}
-</style></head>
-<body>
-<div class="topbar">
-  <div class="tb-top"><div class="in">
-    <span class="doe-logo"><b>N</b><b>Y</b><b>C</b></span>
-    <span class="doe-sub">Department of Education &middot; Division of Early Childhood Education</span>
-  </div></div>
-  <div class="tb-bottom"><div class="in">
-    <a class="ecms-brand" href="index.html">ECMS UAT</a>
-    <nav class="topnav"></nav>
-  </div></div>
-</div>
-<div class="wrap">
-  <div class="hero">
-    <h1>ECMS UAT Test Scenarios</h1>
-    <p>Choose a module below to open its interactive test tracker. Each tracker lets you pick your role, work
-    through real test scenarios step by step, and record Pass / Fail / Blocked and report your findings. You can jump
-    to any other module at any time from the dropdown at the top of every tracker page.</p>
-  </div>
-  <div class="statbar">
-    <div class="stat"><div class="n">12</div><div class="t">Modules</div></div>
-    <div class="stat"><div class="n">197</div><div class="t">Total test scenarios</div></div>
-    <div class="stat"><div class="n">UAT</div><div class="t">Grounded in the ECMS UAT sandbox</div></div>
-  </div>
-
-  <h2>Where to start</h2>
-  <p style="color:var(--muted);font-size:14px;margin-top:-4px">New to this test pass? Work through these 4 stages roughly left to right &mdash; within a stage, test whichever modules apply to the track (CBO or FCCN) you're covering. Jump straight to any tracker any time using the cards further down.</p>
-  <div class="flow">
-    <div class="flow-stage">
-      <h4><span class="fnum">1</span>Account, Site &amp; User Setup</h4>
-      <p class="fsub">Start here &mdash; nothing else works without this</p>
-      <ul>
-        <li><a href="vendor-site-setup-uat-scenarios.html">Vendor &amp; Site Setup (CBO)</a></li>
-        <li><a href="fccn-network-setup-uat-scenarios.html">FCCN Network &amp; Provider Setup</a></li>
-        <li><a href="fccn-calendar-management-uat-scenarios.html">FCCN Calendar Management</a></li>
-        <li><a href="user-provisioning-uat-scenarios.html">User Provisioning &amp; Setup</a></li>
-      </ul>
-    </div>
-    <div class="flow-arrow">&rarr;</div>
-    <div class="flow-stage">
-      <h4><span class="fnum">2</span>Program &amp; Seat Setup</h4>
-      <p class="fsub">Once an Account/Site exists</p>
-      <ul>
-        <li><a href="contracts-seats-uat-scenarios.html">Contracts &amp; Seats</a></li>
-        <li><a href="seat-planning-uat-scenarios.html">Seat Planning</a></li>
-      </ul>
-    </div>
-    <div class="flow-arrow">&rarr;</div>
-    <div class="flow-stage">
-      <h4><span class="fnum">3</span>Annual Operations Cycle</h4>
-      <p class="fsub">The main day-to-day testing loop</p>
-      <ul>
-        <li><a href="enrollments-uat-scenarios.html">Enrollments</a></li>
-        <li><a href="discharges-uat-scenarios.html">Enrollment Discharge Process</a></li>
-        <li><a href="attendance-uat-scenarios.html">Attendance</a></li>
-        <li><a href="budget-approval-uat-scenarios.html">Budget Creation &amp; Approval</a></li>
-        <li><a href="invoice-payment-uat-scenarios.html">Invoice Creation &amp; Payment</a></li>
-      </ul>
-    </div>
-    <div class="flow-arrow">&rarr;</div>
-    <div class="flow-stage">
-      <h4><span class="fnum">4</span>Ongoing / Anytime</h4>
-      <p class="fsub">No setup dependency &mdash; test whenever</p>
-      <ul>
-        <li><a href="reporting-uat-scenarios.html">Reporting</a></li>
-      </ul>
-    </div>
-  </div>
-  <p class="note" style="margin:14px 0 0;background:#fff8ec;border:1px solid #f3e2bd;border-left:4px solid #e0a127;border-radius:6px;padding:8px 18px;font-size:13.5px;color:var(--ink)"><b>Why these stages, not a strict 1-12 order:</b> Invoice genuinely cannot be created until its Budget is Approved and Attendance is certified, so Stage 3's internal order matters &mdash; but Budget Creation and Enrollments don't block each other and can be tested in either order within Stage 3. Similarly, Contracts &amp; Seats and Seat Planning (Stage 2) are independent admin tasks, not a strict chain.</p>
-
-  <h2>Test Trackers</h2>
-  <div class="cards">
-      <a class="card" href="vendor-site-setup-uat-scenarios.html">
-        <div class="k">Stage 1 &middot; Setup</div>
-        <h3>Vendor &amp; Site Setup (CBO)</h3>
-        <p>Create a CBO (Community-Based Organization) account/site/contact, provision vendor portal access, confirm site closure/reopen and staff-tracking behavior.</p>
-        <div class="meta"><span class="chip">16 scenarios</span></div>
-        <span class="open">Open tracker &rarr;</span>
-      </a>
-      <a class="card" href="fccn-network-setup-uat-scenarios.html">
-        <div class="k">Stage 1 &middot; Setup</div>
-        <h3>FCCN Network &amp; Provider Setup</h3>
-        <p>Create an FCCN (Family Childcare Network) account, affiliate a Family Child Care Provider, confirm FCCN staff portal access, and confirm staff-tracking behavior (shared with the CBO tracker).</p>
-        <div class="meta"><span class="chip">10 scenarios</span></div>
-        <span class="open">Open tracker &rarr;</span>
-      </a>
-      <a class="card" href="fccn-calendar-management-uat-scenarios.html">
-        <div class="k">Stage 1 &middot; Setup</div>
-        <h3>FCCN Calendar Management</h3>
-        <p>A network's shared default calendar, a Provider site requesting its own alternative calendar, and the DOE approval process.</p>
-        <div class="meta"><span class="chip">5 scenarios</span></div>
-        <span class="open">Open tracker &rarr;</span>
-      </a>
-      <a class="card" href="contracts-seats-uat-scenarios.html">
-        <div class="k">Stage 2 &middot; Program Setup</div>
-        <h3>Contracts &amp; Seats</h3>
-        <p>Create a contract, contract period, and seats, and keep cost-per-child and seat capacity accurate over time.</p>
-        <div class="meta"><span class="chip">16 scenarios</span></div>
-        <span class="open">Open tracker &rarr;</span>
-      </a>
-      <a class="card" href="seat-planning-uat-scenarios.html">
-        <div class="k">Stage 2 &middot; Program Setup</div>
-        <h3>Seat Planning</h3>
-        <p>The annual FY Seat Planning app's draft, edit, and publish lifecycle.</p>
-        <div class="meta"><span class="chip">6 scenarios</span></div>
-        <span class="open">Open tracker &rarr;</span>
-      </a>
-      <a class="card" href="enrollments-uat-scenarios.html">
-        <div class="k">Stage 3 &middot; Operations</div>
-        <h3>Enrollments (CBO, FCCN &amp; Summer)</h3>
-        <p>The full enrollment lifecycle — CBO and FCCN submission/approval, Summer automation, Admit Codes, ACCIS eligibility, change requests, and the CBO-only SDY+ tracker.</p>
-        <div class="meta"><span class="chip">47 scenarios</span></div>
-        <span class="open">Open tracker &rarr;</span>
-      </a>
-      <a class="card" href="discharges-uat-scenarios.html">
-        <div class="k">Stage 3 &middot; Operations</div>
-        <h3>Enrollment Discharge Process (CBO &amp; FCCN)</h3>
-        <p>Submitting and reviewing a discharge request, and its downstream effects on attendance and enrollment.</p>
-        <div class="meta"><span class="chip">13 scenarios</span></div>
-        <span class="open">Open tracker &rarr;</span>
-      </a>
-      <a class="card" href="attendance-uat-scenarios.html">
-        <div class="k">Stage 3 &middot; Operations</div>
-        <h3>Attendance (CBO &amp; FCCN, SDY)</h3>
-        <p>Daily/weekly attendance and monthly certification for CBO and FCCN/SDY seats.</p>
-        <div class="meta"><span class="chip">16 scenarios</span></div>
-        <span class="open">Open tracker &rarr;</span>
-      </a>
-      <a class="card" href="budget-approval-uat-scenarios.html">
-        <div class="k">Stage 3 &middot; Operations</div>
-        <h3>Budget Creation &amp; Approval (CBO)</h3>
-        <p>Vendor budget creation, the OA → OD approval chain, and the Pre-Approval path for budgets without a contract yet.</p>
-        <div class="meta"><span class="chip">20 scenarios</span></div>
-        <span class="open">Open tracker &rarr;</span>
-      </a>
-      <a class="card" href="invoice-payment-uat-scenarios.html">
-        <div class="k">Stage 3 &middot; Operations</div>
-        <h3>Invoice Creation &amp; Payment (CBO)</h3>
-        <p>Monthly invoice creation, OA/OD approval and reassignment, FAMIS payment status, advance payments, and third-level Central Approval.</p>
-        <div class="meta"><span class="chip">23 scenarios</span></div>
-        <span class="open">Open tracker &rarr;</span>
-      </a>
-      <a class="card" href="user-provisioning-uat-scenarios.html">
-        <div class="k">Stage 1 &middot; Setup</div>
-        <h3>User Provisioning &amp; Setup</h3>
-        <p>Vendor portal user setup and internal DOE staff account setup.</p>
-        <div class="meta"><span class="chip">9 scenarios</span></div>
-        <span class="open">Open tracker &rarr;</span>
-      </a>
-      <a class="card" href="reporting-uat-scenarios.html">
-        <div class="k">Stage 4 &middot; Anytime</div>
-        <h3>Reporting</h3>
-        <p>Viewing, refreshing, exporting, and building ECMS dashboards and reports.</p>
-        <div class="meta"><span class="chip">16 scenarios</span></div>
-        <span class="open">Open tracker &rarr;</span>
-      </a>
-  </div>
-
-  <div class="callout">
-    <b>How these work.</b> Every tracker is self-contained and interactive: pick your role from the dropdown,
-    work through only the scenarios that apply to you, mark each one Pass / Fail / Blocked, and click
-    <b>Report Your Findings</b> to send the result to the shared Smartsheet. Results are also saved automatically
-    in your browser as you go, and can be exported to CSV at any time to send to the test lead.
-  </div>
-</div>
-<div class="site-footer"><div class="ft-in"><div class="ft-left"><b>NYC DOE &middot; Division of Early Childhood Education</b><div>Early Childhood Management System (ECMS)</div></div><nav class="ft-nav"><a href="#top">Back to top</a></nav></div></div>
-<p style="margin:0;padding:14px 32px 40px;max-width:1180px;margin-left:auto;margin-right:auto;color:#8FA3C6;font-size:12px;">ECMS Phase 2 UAT test scenarios &middot; ECMS UAT sandbox</p>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#111,#eef5f1);--soft:light-dark(#555,#a9c2b6);--green:#00a86b;--gdeep:light-dark(#00754a,#2fd295);--pink:light-dark(#ffd6e0,#3a1d26);--pinkink:light-dark(#5c1a2c,#ffd6e0);--line:light-dark(#e3e3e3,#1f3a2e);--panel:light-dark(#f4f7f5,#0b2119)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--gdeep)}
+.band{padding:clamp(24px,4vw,56px) max(4vw,16px)}
+header{background:var(--green);color:#04140d}
+header .in{max-width:1240px;margin:auto;display:grid;gap:20px;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:end}
+header h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:800;margin:0 0 10px}
+header p{margin:0;font-size:17px;max-width:60ch}
+.draft{background:var(--pink);color:var(--pinkink);padding:16px 18px;font-size:15px}
+.draft b{display:block;font-size:16px}
+.prog{display:flex;gap:6px;margin-top:18px;flex-wrap:wrap}
+.prog button{font:600 16px "Schibsted Grotesk",sans-serif;min-height:44px;padding:0 18px;border:2px solid #04140d;background:transparent;color:#04140d;cursor:pointer}
+.prog button[aria-pressed=true]{background:#04140d;color:#fff}
+.prog button:focus-visible,nav a:focus-visible,.pager a:focus-visible{outline:3px solid var(--pinkink);outline-offset:2px}
+.wrap{max-width:1240px;margin:auto;display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;padding:32px max(4vw,16px) 64px}
+nav ol{list-style:none;margin:0;padding:0;position:sticky;top:16px}
+nav a{display:flex;gap:10px;padding:9px 10px;text-decoration:none;color:var(--ink);border-left:3px solid transparent;font-size:15px;line-height:1.3}
+nav a span{color:var(--soft);width:1.6em;flex:none;text-align:right}
+nav a[aria-current=page]{border-left-color:var(--green);background:var(--panel);font-weight:600}
+nav a small{margin-left:auto;color:var(--soft)}
+main h2{font-size:clamp(32px,4vw,44px);line-height:1.05;margin:0 0 14px;font-weight:800}
+main h3{font-size:24px;line-height:1.2;margin:44px 0 12px;padding-top:20px;border-top:2px solid var(--ink)}
+main h4{font-size:19px;margin:28px 0 8px}
+.meta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;margin:0 0 24px}
+.meta div{padding:14px 16px;background:var(--panel)}.meta div+div{background:var(--pink);color:var(--pinkink)}
+.meta b{display:block;font-size:13px;font-weight:600;opacity:.8}
+main li{margin:6px 0}
+main img{display:block;max-width:100%;height:auto;margin:12px 0 18px;border:1px solid var(--line);box-shadow:0 6px 18px rgb(0 0 0 / .08);cursor:zoom-in;background:#fff}
+blockquote{margin:16px 0;padding:12px 16px;background:var(--panel);border:0;border-left:4px solid var(--green)}
+blockquote p{margin:0}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.scroll{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;background:var(--ink);color:var(--bg);font-weight:600;padding:8px 10px}
+td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.ut{display:inline-block;font-size:13px;padding:0 6px;margin-left:4px;border:1px solid currentColor;opacity:.75}
+.issue{display:inline-block;background:var(--pink);color:var(--pinkink);font-size:13px;padding:1px 7px;margin:2px 0}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;flex-wrap:wrap}
+.pager a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--panel);text-decoration:none;color:var(--ink);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2px;background:var(--line);border:2px solid var(--line)}
+.cards a{background:var(--bg);padding:16px;text-decoration:none;color:var(--ink);display:block}
+.cards a:hover{background:var(--panel)}
+.cards b{display:block;font-size:18px;line-height:1.25;margin:2px 0 6px}
+.cards small{color:var(--soft);font-size:13px}
+.cards .n{font-size:30px;font-weight:800;color:var(--gdeep);line-height:1}
+.locked{padding:28px;background:var(--panel);font-size:18px}
+.bars div{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) 2.5em;gap:10px;align-items:center;padding:4px 0;font-size:15px}
+.bars i{display:block;height:14px;background:var(--green)}
+.bars a{color:var(--ink)}
+#box{position:fixed;inset:0;background:rgb(0 0 0 / .85);display:none;align-items:center;justify-content:center;padding:16px;z-index:9;cursor:zoom-out}
+#box img{max-width:100%;max-height:100%;background:#fff}
+[hidden]{display:none!important}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:16px}nav ol{position:static;display:flex;overflow-x:auto;gap:4px;padding-bottom:6px}nav li{flex:none}nav a{flex:none;border-left:0;border-bottom:3px solid transparent;white-space:nowrap}nav a[aria-current=page]{border-bottom-color:var(--green)}nav a small{display:none}header .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.meta{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.bars div{grid-template-columns:minmax(0,9em) minmax(0,1fr) 2em}}
+@media print{nav,.prog,.pager,header .draft{display:none}.wrap{display:block}section[hidden]{display:block!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body data-t="ECMS FCC UAT scripts">
+<header class="band"><div class="in"><div>
+<h1>ECMS FCC UAT scripts</h1><p>Family Child Care Networks (FCCN) release. 120 scenarios to test, each with the user, test data and expected result.</p>
+<div class="prog" role="group" aria-label="Program"><button id="fccn" aria-pressed="true">FCCN</button><button id="cbobtn" aria-pressed="false">CBO</button></div>
+</div><div class="draft"><b>Review draft · 12/20/2026</b>Items marked <span class="issue">Open issue</span> fail today or are being confirmed with DOE. Expect them to change.</div></div></header>
+<div class="band" style="padding-top:0"><div class="locked" id="cbo" hidden><b>CBO: coming in a later release.</b><br>This release covers Family Child Care Networks (FCCN) only. CBO content will open here when it is added.</div></div><div class="wrap"><nav aria-label="Modules"><ol><li><a href="#overview"><span>·</span>Overview</a></li><li><a href="#m1"><span>1</span>Getting started<small>7</small></a></li><li><a href="#m2"><span>2</span>Setting up a vendor and its networks<small>5</small></a></li><li><a href="#m3"><span>3</span>Giving people access<small>7</small></a></li><li><a href="#m4"><span>4</span>Bringing a new provider into the network<small>13</small></a></li><li><a href="#m5"><span>5</span>Site staff<small>5</small></a></li><li><a href="#m6"><span>6</span>Contracts and seats<small>10</small></a></li><li><a href="#m7"><span>7</span>Calendars<small>9</small></a></li><li><a href="#m8"><span>8</span>Enrollments<small>11</small></a></li><li><a href="#m9"><span>9</span>Changes after enrollment<small>8</small></a></li><li><a href="#m10"><span>10</span>Attendance<small>9</small></a></li><li><a href="#m11"><span>11</span>Student screening<small>8</small></a></li><li><a href="#m12"><span>12</span>Coaching logs<small>8</small></a></li><li><a href="#m13"><span>13</span>Incidents<small>6</small></a></li><li><a href="#m15"><span>15</span>Reports and dashboards<small>9</small></a></li><li><a href="#m16"><span>16</span>Administration (DOE only)<small>5</small></a></li></ol></nav><main><section id="overview" data-t="">
+<h2>120 test scenarios across 15 modules</h2>
+<p>Each scenario is one thing to try and the result you should see. Run them as the user named in the <b>Who</b> column, in module order, because later modules use the records made in earlier ones (vendor → provider home → seats → enrollment → attendance).</p>
+<p><b>User type</b> says whether the user is <b>Internal</b> (DOE staff, ECMS FCC app) or <b>External</b> (vendor and network staff, ECMS Portal). In the first round, internal testers run both, signing in as the external users too.</p>
+<h3>Test data</h3>
+<ul><li>Create your own records as you go (vendor, network, provider, enrollments), using made-up names.</li>
+<li>ACCIS case and child numbers, and LCGMS Site IDs, will be given to you. They must match the test lists, so don't make them up.</li>
+<li>Enrollments for discharge testing will be loaded ahead of time.</li>
+<li>Never enter a real Social Security, birth certificate or tax ID number.</li></ul>
+<h3>How to run a scenario</h3>
+<ol><li>Sign in as the user in the <b>Who</b> column.</li>
+<li>Open the module in the user guide if you need the steps. Each module here links to its guide page.</li>
+<li>Do the test with the test data given, then compare what you see with the <b>Expected result</b>.</li>
+<li>Record Pass, Fail or Blocked with the scenario ID (for example M8-03) and, for a Fail, a screenshot and what you saw.</li></ol>
+<blockquote><p>The results form is still being set up. Until it is ready, send results to the ECMS QA team.</p></blockquote>
+<h3>Scenarios per module</h3><div class="bars"><div><a href="#m1">1. Getting started</a><i style="width:54%"></i><span>7</span></div><div><a href="#m2">2. Setting up a vendor and its networks</a><i style="width:38%"></i><span>5</span></div><div><a href="#m3">3. Giving people access</a><i style="width:54%"></i><span>7</span></div><div><a href="#m4">4. Bringing a new provider into the network</a><i style="width:100%"></i><span>13</span></div><div><a href="#m5">5. Site staff</a><i style="width:38%"></i><span>5</span></div><div><a href="#m6">6. Contracts and seats</a><i style="width:77%"></i><span>10</span></div><div><a href="#m7">7. Calendars</a><i style="width:69%"></i><span>9</span></div><div><a href="#m8">8. Enrollments</a><i style="width:85%"></i><span>11</span></div><div><a href="#m9">9. Changes after enrollment</a><i style="width:62%"></i><span>8</span></div><div><a href="#m10">10. Attendance</a><i style="width:69%"></i><span>9</span></div><div><a href="#m11">11. Student screening</a><i style="width:62%"></i><span>8</span></div><div><a href="#m12">12. Coaching logs</a><i style="width:62%"></i><span>8</span></div><div><a href="#m13">13. Incidents</a><i style="width:46%"></i><span>6</span></div><div><a href="#m15">15. Reports and dashboards</a><i style="width:69%"></i><span>9</span></div><div><a href="#m16">16. Administration (DOE only)</a><i style="width:38%"></i><span>5</span></div></div></section><section id="m1" data-t="Getting started" hidden><h2>Module 1. Getting started</h2><div class="meta"><div><b>Who</b>Everyone <span class="ut">Both</span></div><div><b>Where</b>ECMS Portal (network staff); ECMS FCC app (DOE staff)</div></div><p><a href="https://prutech-solutions.github.io/ecms-user-guide/#m1">Open the user guide for this module →</a></p><div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>ID</th>
+<th>Who</th>
+<th>User type</th>
+<th>Test</th>
+<th>Test data</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1-01</td>
+<td>Any network user</td>
+<td>External</td>
+<td>Sign in</td>
+<td>Valid username</td>
+<td>Portal home opens with the user's name at top right</td>
+</tr>
+<tr>
+<td>M1-02</td>
+<td>Any network user</td>
+<td>External</td>
+<td>Forgot password</td>
+<td>Username</td>
+<td>Reset email sent <span class="issue">Open issue: smdev: email off, finding F</span></td>
+</tr>
+<tr>
+<td>M1-03</td>
+<td>Network Director</td>
+<td>External</td>
+<td>Menu matches access</td>
+<td>Marcus Bell</td>
+<td>Only Network, Attendance and shared items; no Budgets <span class="issue">Open issue: fails today, finding 5</span></td>
+</tr>
+<tr>
+<td>M1-04</td>
+<td>Education Specialist</td>
+<td>External</td>
+<td>Menu matches access</td>
+<td>Tanya Brooks</td>
+<td>Coaching Log; no Contracts or Seat Management</td>
+</tr>
+<tr>
+<td>M1-05</td>
+<td>Any network user</td>
+<td>External</td>
+<td>Notifications</td>
+<td>An enrollment sent back by DOE (Module 8)</td>
+<td>Bell shows the notice; click opens the record</td>
+</tr>
+<tr>
+<td>M1-06</td>
+<td>DOE staff</td>
+<td>Internal</td>
+<td>Open ECMS FCC</td>
+<td>App Launcher</td>
+<td>ECMS FCC home with the four work lists</td>
+</tr>
+<tr>
+<td>M1-07</td>
+<td>Any user</td>
+<td>Both</td>
+<td>Log out</td>
+<td>Name menu → Log out</td>
+<td>Back to the sign-in page</td>
+</tr>
+</tbody>
+</table></div><div class="pager"><a href="#overview">← Overview</a><a href="#m2">Setting up a vendor and its networks →</a></div></section><section id="m2" data-t="Setting up a vendor and its networks" hidden><h2>Module 2. Setting up a vendor and its networks</h2><div class="meta"><div><b>Who</b>FCC Data Team (DOE) <span class="ut">Internal</span></div><div><b>Where</b>ECMS FCC app</div></div><p><a href="https://prutech-solutions.github.io/ecms-user-guide/#m2">Open the user guide for this module →</a></p><div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>ID</th>
+<th>Who</th>
+<th>User type</th>
+<th>Test</th>
+<th>Test data</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M2-01</td>
+<td>FCC Data Team</td>
+<td>Internal</td>
+<td>Create a vendor</td>
+<td>Fictional name, test tax ID, (718) 555-01xx</td>
+<td>Saved; BOE Vendor Number assigned</td>
+</tr>
+<tr>
+<td>M2-02</td>
+<td>FCC Data Team</td>
+<td>Internal</td>
+<td>Add a Queens network</td>
+<td>Queens; English, Spanish; 3-K SDY, 3-K EDY, 2-K EDFY</td>
+<td>Saved under the vendor's Networks; status Active</td>
+</tr>
+<tr>
+<td>M2-03</td>
+<td>FCC Data Team</td>
+<td>Internal</td>
+<td>Add the Vendor Admin</td>
+<td>Staff contact</td>
+<td>Contact listed on the vendor</td>
+</tr>
+<tr>
+<td>M2-04</td>
+<td>FCC Data Team</td>
+<td>Internal</td>
+<td>Give whole-vendor access</td>
+<td>Manage Access</td>
+<td>"Access saved"; contact shows ECMS Access</td>
+</tr>
+<tr>
+<td>M2-05</td>
+<td>Vendor Admin</td>
+<td>External</td>
+<td>First sign-in</td>
+<td>After login is turned on</td>
+<td>Sees Vendor, Sites, both networks</td>
+</tr>
+</tbody>
+</table></div><div class="pager"><a href="#m1">← Getting started</a><a href="#m3">Giving people access →</a></div></section><section id="m3" data-t="Giving people access" hidden><h2>Module 3. Giving people access</h2><div class="meta"><div><b>Who</b>Vendor Admin <span class="ut">External</span><br>Network Director <span class="ut">External</span></div><div><b>Where</b>ECMS Portal</div></div><p><a href="https://prutech-solutions.github.io/ecms-user-guide/#m3">Open the user guide for this module →</a></p><p>Record each result as Pass, Fail or Blocked, with a comment, in the results sheet.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>ID</th>
+<th>Who</th>
+<th>User type</th>
+<th>Test</th>
+<th>Test data</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M3-01</td>
+<td>Vendor Admin</td>
+<td>External</td>
+<td>Add a staff member with every field filled</td>
+<td>A new person, e.g. "Denise R. Carter", Family Worker, (718) 555-0181</td>
+<td>Contact is created under the vendor's <strong>Contacts</strong>, with the vendor's address filled in</td>
+</tr>
+<tr>
+<td>M3-02</td>
+<td>Vendor Admin</td>
+<td>External</td>
+<td>Link the new staff member to a network</td>
+<td>Network: your Queens network</td>
+<td>The person appears under the network's <strong>Related Contacts</strong></td>
+</tr>
+<tr>
+<td>M3-03</td>
+<td>Vendor Admin</td>
+<td>External</td>
+<td>Give network access: Family Worker</td>
+<td>Whole network (Queens) + Family Worker (FCC)</td>
+<td><strong>Access saved</strong>. Reopening <strong>Manage Access</strong> shows the same ticks and "Always included" items</td>
+</tr>
+<tr>
+<td>M3-04</td>
+<td>Family Worker (the person from M3-03)</td>
+<td>External</td>
+<td>Sign in and check the menu</td>
+<td>—</td>
+<td>The person sees only network items. <strong>Budgets</strong> and <strong>Invoices</strong> don't appear anywhere</td>
+</tr>
+<tr>
+<td>M3-05</td>
+<td>Network Director</td>
+<td>External</td>
+<td>Give access to a staff member linked to your network</td>
+<td>A Queens staff member</td>
+<td><strong>Manage Access</strong> opens for your network and saving shows <strong>Access saved</strong></td>
+</tr>
+<tr>
+<td>M3-06</td>
+<td>Vendor Admin</td>
+<td>External</td>
+<td>Change access: add Monitoring Specialist (FCC)</td>
+<td>The person from M3-03</td>
+<td><strong>Access saved</strong>. After signing in again, the person can create Monitoring Specialist logs</td>
+</tr>
+<tr>
+<td>M3-07</td>
+<td>Vendor Admin</td>
+<td>External</td>
+<td>Remove all access</td>
+<td>The person from M3-03</td>
+<td>After <strong>Remove all access</strong>, the person can no longer sign in to the portal</td>
+</tr>
+</tbody>
+</table></div><div class="pager"><a href="#m2">← Setting up a vendor and its networks</a><a href="#m4">Bringing a new provider into the network →</a></div></section><section id="m4" data-t="Bringing a new provider into the network" hidden><h2>Module 4. Bringing a new provider into the network</h2><div class="meta"><div><b>Who</b>Network Director <span class="ut">External</span><br>Provider (applicant) <span class="ut">External</span><br>FCC Operations (DOE) <span class="ut">Internal</span></div><div><b>Where</b>ECMS Portal (network), public application form (provider), ECMS FCC app (DOE)</div></div><p><a href="https://prutech-solutions.github.io/ecms-user-guide/#m4">Open the user guide for this module →</a></p><p>Record each result as Pass, Fail or Blocked, with a comment, in the results sheet. Use made-up provider details (555-01xx phone numbers, a test email). Ask the DOE lead for a Site ID you can use.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>ID</th>
+<th>Who</th>
+<th>User type</th>
+<th>Test</th>
+<th>Test data</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M4-01</td>
+<td>Network Director</td>
+<td>External</td>
+<td>Invite a provider</td>
+<td>New provider name and test email; default expiry</td>
+<td>Invitation is saved with a number and status <strong>Sent</strong>; the provider gets an email with the link</td>
+</tr>
+<tr>
+<td>M4-02</td>
+<td>Network Director</td>
+<td>External</td>
+<td>Cancel an invitation</td>
+<td>An unused invitation; reason "Provider withdrew"</td>
+<td>Status <strong>Cancelled</strong>; the link no longer opens the form</td>
+</tr>
+<tr>
+<td>M4-03</td>
+<td>Provider</td>
+<td>External</td>
+<td>Apply with every field filled</td>
+<td>Full details, 3-K EDY and 3-K SDY ages, license PDF</td>
+<td>Thank-you page; invitation shows <strong>Applied</strong>; application shows <strong>DOE Review</strong> with both files on <strong>Documents</strong></td>
+</tr>
+<tr>
+<td>M4-04</td>
+<td>DOE (FCC Operations)</td>
+<td>Internal</td>
+<td>Send to Network</td>
+<td>Application from M4-03</td>
+<td>All three checks and the OCFS number are saved; status <strong>Network Affiliation</strong></td>
+</tr>
+<tr>
+<td>M4-05</td>
+<td>DOE (FCC Operations)</td>
+<td>Internal</td>
+<td>Reject at DOE Review</td>
+<td>A second test application; reason "License not valid"</td>
+<td>Status <strong>Rejected</strong>, reason saved; the network can't act on it</td>
+</tr>
+<tr>
+<td>M4-06</td>
+<td>Network Director</td>
+<td>External</td>
+<td>Complete the PSI interview</td>
+<td>All tabs filled</td>
+<td><strong>PSI Completed</strong> ticked; the interview shows on the <strong>Related</strong> tab</td>
+</tr>
+<tr>
+<td>M4-07</td>
+<td>Network Director</td>
+<td>External</td>
+<td>Upload the signed affiliation agreement</td>
+<td>Sample PDF, type "Signed Affiliation Agreement (Network Director)"</td>
+<td>File listed on <strong>Documents</strong> with that type</td>
+</tr>
+<tr>
+<td>M4-08</td>
+<td>Network Director</td>
+<td>External</td>
+<td>Verify program details with seats</td>
+<td>3-K EDY 4, 3-K SDY 2</td>
+<td><strong>Network Verified</strong> ticked; two seat rows with those numbers</td>
+</tr>
+<tr>
+<td>M4-09</td>
+<td>Network Director</td>
+<td>External</td>
+<td>Submit to DOE</td>
+<td>Application from M4-08</td>
+<td>Status <strong>Ready for DOE Decision</strong></td>
+</tr>
+<tr>
+<td>M4-10</td>
+<td>DOE (FCC Operations)</td>
+<td>Internal</td>
+<td>Send Back to Network</td>
+<td>Reason "Please re-check seat numbers"</td>
+<td>Status back to <strong>Network Affiliation</strong>; the reason shows on the network's <strong>Next Step</strong></td>
+</tr>
+<tr>
+<td>M4-11</td>
+<td>DOE (FCC Operations)</td>
+<td>Internal</td>
+<td>Approve with a code LCGMS doesn't know</td>
+<td>A made-up code, e.g. QZZZ</td>
+<td>"LCGMS has no location with Site ID…"; nothing saved</td>
+</tr>
+<tr>
+<td>M4-12</td>
+<td>DOE (FCC Operations)</td>
+<td>Internal</td>
+<td>Approve with a valid Site ID</td>
+<td>Code from the DOE lead</td>
+<td>Status <strong>Approved</strong>; provider, affiliation, FCC site and seats are created</td>
+</tr>
+<tr>
+<td>M4-13</td>
+<td>Network Director</td>
+<td>External</td>
+<td>Find the new provider</td>
+<td>Provider from M4-12</td>
+<td>The provider and site appear in the portal for your network</td>
+</tr>
+</tbody>
+</table></div><div class="pager"><a href="#m3">← Giving people access</a><a href="#m5">Site staff →</a></div></section><section id="m5" data-t="Site staff" hidden><h2>Module 5. Site staff</h2><div class="meta"><div><b>Who</b>Network Director <span class="ut">External</span><br>FCC Operations Team (view) <span class="ut">Internal</span></div><div><b>Where</b>ECMS Portal (network), ECMS FCC app (DOE)</div></div><p><a href="https://prutech-solutions.github.io/ecms-user-guide/#m5">Open the user guide for this module →</a></p><div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>ID</th>
+<th>Who</th>
+<th>User type</th>
+<th>Test</th>
+<th>Test data</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M5-01</td>
+<td>Network Director</td>
+<td>External</td>
+<td>See your network's homes</td>
+<td>—</td>
+<td><strong>Sites</strong> lists only homes of providers in your network</td>
+</tr>
+<tr>
+<td>M5-02</td>
+<td>Network Director</td>
+<td>External</td>
+<td>Open a new provider's home</td>
+<td>Provider approved in Module 4</td>
+<td><strong>Site Staff</strong> lists the provider as Site Contact</td>
+</tr>
+<tr>
+<td>M5-03</td>
+<td>Network Director</td>
+<td>External</td>
+<td>Add a new staff member with every field filled</td>
+<td>A new assistant, Instructional Staff, 25 UPK hours, 40 total</td>
+<td>Contact and Site Staff created; the person shows under <strong>Site Staff</strong></td>
+</tr>
+<tr>
+<td>M5-04</td>
+<td>Network Director</td>
+<td>External</td>
+<td>Mark a staff member as no longer working</td>
+<td>The person from M5-03; untick <strong>Active</strong></td>
+<td>Saved; the person shows as inactive</td>
+</tr>
+<tr>
+<td>M5-05</td>
+<td>FCC Operations Team</td>
+<td>Internal</td>
+<td>View a home's staff in ECMS FCC</td>
+<td>Any FCCN home</td>
+<td>Staff list is shown (creating and editing staff: open issue, permissions being fixed)</td>
+</tr>
+</tbody>
+</table></div><div class="pager"><a href="#m4">← Bringing a new provider into the network</a><a href="#m6">Contracts and seats →</a></div></section><section id="m6" data-t="Contracts and seats" hidden><h2>Module 6. Contracts and seats</h2><div class="meta"><div><b>Who</b>FCC Data Team (DOE) <span class="ut">Internal</span><br>Network Director <span class="ut">External</span><br>Vendor Admin (view) <span class="ut">External</span></div><div><b>Where</b>ECMS FCC app (DOE), ECMS Portal (network and vendor)</div></div><p><a href="https://prutech-solutions.github.io/ecms-user-guide/#m6">Open the user guide for this module →</a></p><p>Record each result as Pass, Fail or Blocked, with a comment, in the results sheet.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>ID</th>
+<th>Who</th>
+<th>User type</th>
+<th>Test</th>
+<th>Test data</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M6-01</td>
+<td>FCC Data Team</td>
+<td>Internal</td>
+<td>Add a network contract with every field filled</td>
+<td>Your test network; 2-year term; sample RFP number and amount</td>
+<td>Contract created and listed under <strong>Network Contracts</strong></td>
+</tr>
+<tr>
+<td>M6-02</td>
+<td>FCC Data Team</td>
+<td>Internal</td>
+<td>Add a school year with seats for the network's services</td>
+<td>3 seat types with quantity and cost per child</td>
+<td>Period and contract seats created; <strong>Total</strong> matches the sum of rows</td>
+</tr>
+<tr>
+<td>M6-03</td>
+<td>FCC Data Team</td>
+<td>Internal</td>
+<td>Change a seat quantity</td>
+<td>Open the period, change one quantity</td>
+<td>Saved; Seat Management shows the new count</td>
+</tr>
+<tr>
+<td>M6-04</td>
+<td>Vendor Admin</td>
+<td>External</td>
+<td>View the contract in the portal</td>
+<td>—</td>
+<td>Contract, dates, amount and school years are shown; no Edit</td>
+</tr>
+<tr>
+<td>M6-05</td>
+<td>Network Director</td>
+<td>External</td>
+<td>View the contract in the portal</td>
+<td>—</td>
+<td>The network's contract is listed <span class="issue">Open issue: see defect N</span></td>
+</tr>
+<tr>
+<td>M6-06</td>
+<td>Network Director</td>
+<td>External</td>
+<td>Open Seat Management</td>
+<td>—</td>
+<td>Totals match the contract; every affiliated provider has a row</td>
+</tr>
+<tr>
+<td>M6-07</td>
+<td>Network Director</td>
+<td>External</td>
+<td>Give seats to a provider</td>
+<td>3 seats of one type, with a reason</td>
+<td>"Moved 3…"; provider shows 0 of 3; History has the entry</td>
+</tr>
+<tr>
+<td>M6-08</td>
+<td>Network Director</td>
+<td>External</td>
+<td>Give more seats than are free</td>
+<td>Free + 1</td>
+<td>Save is off: "Only … seats are not given to anyone."</td>
+</tr>
+<tr>
+<td>M6-09</td>
+<td>Network Director</td>
+<td>External</td>
+<td>Take back seats</td>
+<td>1 seat back to "not given to anyone"</td>
+<td>Counts update; History shows "Took back 1…"</td>
+</tr>
+<tr>
+<td>M6-10</td>
+<td>Network Director</td>
+<td>External</td>
+<td>Move seats between two providers</td>
+<td>1 seat from provider A to provider B</td>
+<td>Both rows update; History shows the move</td>
+</tr>
+</tbody>
+</table></div><div class="pager"><a href="#m5">← Site staff</a><a href="#m7">Calendars →</a></div></section><section id="m7" data-t="Calendars" hidden><h2>Module 7. Calendars</h2><div class="meta"><div><b>Who</b>Network Director <span class="ut">External</span><br>FCC Operations Team (DOE approval) <span class="ut">Internal</span></div><div><b>Where</b>ECMS Portal (network), ECMS FCC app (DOE)</div></div><p><a href="https://prutech-solutions.github.io/ecms-user-guide/#m7">Open the user guide for this module →</a></p><div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>ID</th>
+<th>Who</th>
+<th>User type</th>
+<th>Test</th>
+<th>Test data</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M7-01</td>
+<td>Network Director</td>
+<td>External</td>
+<td>Create a network calendar</td>
+<td>Your network, FY 2027</td>
+<td>Calendar created as Draft</td>
+</tr>
+<tr>
+<td>M7-02</td>
+<td>Network Director</td>
+<td>External</td>
+<td>Fill a valid year</td>
+<td>176 P (Sep–Jun), E for summer and recesses, 11 H, 4 PL</td>
+<td>All rules green</td>
+</tr>
+<tr>
+<td>M7-03</td>
+<td>Network Director</td>
+<td>External</td>
+<td>Break one calendar rule</td>
+<td>Add a 12th holiday (H)</td>
+<td>"EDY Holidays Max" turns red; Submit lists the problem and is blocked</td>
+</tr>
+<tr>
+<td>M7-04</td>
+<td>Network Director</td>
+<td>External</td>
+<td>Submit a valid calendar</td>
+<td>From M7-02</td>
+<td>Status Submitted; days locked; <strong>Recall</strong> shown</td>
+</tr>
+<tr>
+<td>M7-05</td>
+<td>Network Director</td>
+<td>External</td>
+<td>Recall a submitted calendar</td>
+<td>Click <strong>Recall</strong></td>
+<td>Back to Draft; days can be changed</td>
+</tr>
+<tr>
+<td>M7-06</td>
+<td>DOE FCC Operations Team</td>
+<td>Internal</td>
+<td>Reject with a comment</td>
+<td>"Please add Lunar New Year"</td>
+<td>Status Rejected; network sees the comment and can fix and resubmit <span class="issue">Open issue: Q15: FCC Operations can't approve or reject yet</span></td>
+</tr>
+<tr>
+<td>M7-07</td>
+<td>DOE FCC Operations Team</td>
+<td>Internal</td>
+<td>Approve</td>
+<td>Valid calendar</td>
+<td>Status Approved; days locked; provider homes show it on their <strong>Calendar</strong> tab</td>
+</tr>
+<tr>
+<td>M7-08</td>
+<td>DOE FCC Operations Team</td>
+<td>Internal</td>
+<td>Approve a second calendar for the same year</td>
+<td>New calendar, same network and year</td>
+<td>The new one is Approved; the earlier one becomes Inactive</td>
+</tr>
+<tr>
+<td>M7-09</td>
+<td>Network Director</td>
+<td>External</td>
+<td>Create a calendar for one provider home</td>
+<td>From the site's <strong>Related</strong> → <strong>Calendars</strong></td>
+<td>Site calendar follows the same rules and approval; once approved, the home uses it instead of the network's</td>
+</tr>
+</tbody>
+</table></div><div class="pager"><a href="#m6">← Contracts and seats</a><a href="#m8">Enrollments →</a></div></section><section id="m8" data-t="Enrollments" hidden><h2>Module 8. Enrollments</h2><div class="meta"><div><b>Who</b>Enrollment Manager (network) <span class="ut">External</span><br>Enrollment Specialist (DOE) <span class="ut">Internal</span></div><div><b>Where</b>ECMS Portal (network), ECMS FCC app (DOE)</div></div><p><a href="https://prutech-solutions.github.io/ecms-user-guide/#m8">Open the user guide for this module →</a></p><div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>ID</th>
+<th>Who</th>
+<th>User type</th>
+<th>Test</th>
+<th>Test data</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M8-01</td>
+<td>Enrollment Manager</td>
+<td>External</td>
+<td>Create a 3-K EDY enrollment</td>
+<td>New child born 2023, new parent, your provider home, first day on or before today</td>
+<td>Saved as Draft; child and parent records created</td>
+</tr>
+<tr>
+<td>M8-02</td>
+<td>Enrollment Manager</td>
+<td>External</td>
+<td>Check places left</td>
+<td>Choose a program and seat type</td>
+<td>"X of Y places left" matches the seats given to this provider home</td>
+</tr>
+<tr>
+<td>M8-03</td>
+<td>Enrollment Manager</td>
+<td>External</td>
+<td>ACCIS check with valid numbers (EDY)</td>
+<td>Case 99001003, child 01</td>
+<td>"ACCIS eligibility verified"; status DOE Review</td>
+</tr>
+<tr>
+<td>M8-04</td>
+<td>Enrollment Manager</td>
+<td>External</td>
+<td>Submit an SDY enrollment</td>
+<td>3-K SDY, packet uploaded</td>
+<td>No ACCIS step; status DOE Review</td>
+</tr>
+<tr>
+<td>M8-05</td>
+<td>DOE</td>
+<td>Internal</td>
+<td>Request changes</td>
+<td>Tick Proof of Birth, message "Please upload proof of birth"</td>
+<td>Status Needs Changes; network gets a bell notice and sees the message on the orange card</td>
+</tr>
+<tr>
+<td>M8-06</td>
+<td>Enrollment Manager</td>
+<td>External</td>
+<td>Fix and resubmit</td>
+<td>Upload Proof of Birth (type Hospital Records)</td>
+<td>Status DOE Review; DOE sees "Sent back by the Network/CBO"; the proof of birth type shows on the enrollment</td>
+</tr>
+<tr>
+<td>M8-07</td>
+<td>DOE</td>
+<td>Internal</td>
+<td>Approve</td>
+<td>Enrollment from M8-04 or M8-06</td>
+<td>Status Approved - Registering, then Enrolled once OASIS (and ACCIS for EDY) succeed; child gets an OSIS number</td>
+</tr>
+<tr>
+<td>M8-08</td>
+<td>DOE</td>
+<td>Internal</td>
+<td>OASIS refuses the address</td>
+<td>Address "89-14 Parsons Boulevard"</td>
+<td>OASIS accepts Queens-style house numbers. (If refused: red card says what to fix; after fixing, <strong>Retry OASIS</strong> works)</td>
+</tr>
+<tr>
+<td>M8-09</td>
+<td>DOE</td>
+<td>Internal</td>
+<td>ACCIS posting (EDY)</td>
+<td>Approved EDY enrollment</td>
+<td>ACCIS posting succeeds; no red ACCIS card <span class="issue">Open issue: Q26: scenario to be clarified with DOE</span></td>
+</tr>
+<tr>
+<td>M8-10</td>
+<td>DOE</td>
+<td>Internal</td>
+<td>Reject</td>
+<td>Enrollment in DOE Review, reason "Family moved out of NYC"</td>
+<td>Status Rejected; network sees the reason; nothing can be changed</td>
+</tr>
+<tr>
+<td>M8-11</td>
+<td>Enrollment Manager</td>
+<td>External</td>
+<td>2-K child not yet 2</td>
+<td>2-K EDFY child turning 2 after the first day</td>
+<td>Status Waiting for 2nd Birthday until the birthday</td>
+</tr>
+</tbody>
+</table></div><div class="pager"><a href="#m7">← Calendars</a><a href="#m9">Changes after enrollment →</a></div></section><section id="m9" data-t="Changes after enrollment" hidden><h2>Module 9. Changes after enrollment</h2><div class="meta"><div><b>Who</b>Enrollment Manager (network) <span class="ut">External</span><br>Enrollment Specialist (DOE) <span class="ut">Internal</span></div><div><b>Where</b>ECMS Portal (network), ECMS FCC app (DOE)</div></div><p><a href="https://prutech-solutions.github.io/ecms-user-guide/#m9">Open the user guide for this module →</a></p><div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>ID</th>
+<th>Who</th>
+<th>User type</th>
+<th>Test</th>
+<th>Test data</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M9-01</td>
+<td>Enrollment Manager</td>
+<td>External</td>
+<td>Change SDY to EDY</td>
+<td>ACCIS 99001004 / 01, effective 1/4/2027, comment</td>
+<td>Request Submitted; blue card on the enrollment; <strong>Request Change</strong> hidden</td>
+</tr>
+<tr>
+<td>M9-02</td>
+<td>Enrollment Manager</td>
+<td>External</td>
+<td>Discharge without the release letter</td>
+<td>Last day 12/17, Parent Request</td>
+<td>Blocked: "The Parental Letter of Release is missing"</td>
+</tr>
+<tr>
+<td>M9-03</td>
+<td>Enrollment Manager</td>
+<td>External</td>
+<td>Discharge with the letter</td>
+<td>Same, with PDF letter</td>
+<td>Request Submitted</td>
+</tr>
+<tr>
+<td>M9-04</td>
+<td>DOE</td>
+<td>Internal</td>
+<td>Review a seat type change</td>
+<td>Request from M9-01</td>
+<td>Details match; no warning when the seat isn't full</td>
+</tr>
+<tr>
+<td>M9-05</td>
+<td>DOE</td>
+<td>Internal</td>
+<td>Approve a seat type change</td>
+<td>Request from M9-01</td>
+<td>Request Approved; enrollment seat type EDY from 1/4/2027; network notified</td>
+</tr>
+<tr>
+<td>M9-06</td>
+<td>DOE</td>
+<td>Internal</td>
+<td>Approve a discharge</td>
+<td>Request from M9-03</td>
+<td>Status Discharged; child off the roster after 12/17; seat freed</td>
+</tr>
+<tr>
+<td>M9-07</td>
+<td>DOE</td>
+<td>Internal</td>
+<td>Reject a change request</td>
+<td>Any request, with a reason</td>
+<td>Request Rejected; enrollment unchanged; network sees the reason and can ask again</td>
+</tr>
+<tr>
+<td>M9-08</td>
+<td>Enrollment Manager</td>
+<td>External</td>
+<td>Discharge reason "Deceased"</td>
+<td>Reason Deceased</td>
+<td>Request Submitted (check whether a letter is still required)</td>
+</tr>
+</tbody>
+</table></div><div class="pager"><a href="#m8">← Enrollments</a><a href="#m10">Attendance →</a></div></section><section id="m10" data-t="Attendance" hidden><h2>Module 10. Attendance</h2><div class="meta"><div><b>Who</b>Enrollment Manager (network) <span class="ut">External</span></div><div><b>Where</b>ECMS Portal</div></div><p><a href="https://prutech-solutions.github.io/ecms-user-guide/#m10">Open the user guide for this module →</a></p><div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>ID</th>
+<th>Who</th>
+<th>User type</th>
+<th>Test</th>
+<th>Test data</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M10-01</td>
+<td>Enrollment Manager</td>
+<td>External</td>
+<td>Open the month</td>
+<td>Site QCQT, December 2026</td>
+<td>Each approved SDY child listed; days before the first day greyed</td>
+</tr>
+<tr>
+<td>M10-02</td>
+<td>Enrollment Manager</td>
+<td>External</td>
+<td>Mark P and A</td>
+<td>12/14 P, 12/15 A</td>
+<td>Days show P and A, outlined until saved</td>
+</tr>
+<tr>
+<td>M10-03</td>
+<td>Enrollment Manager</td>
+<td>External</td>
+<td>Fill blanks as Present</td>
+<td>Remaining school days</td>
+<td>All blank school days show P</td>
+</tr>
+<tr>
+<td>M10-04</td>
+<td>Enrollment Manager</td>
+<td>External</td>
+<td>Mark the home closed</td>
+<td>12/18, reason Building/Facility Issue</td>
+<td>Every child C on 12/18</td>
+</tr>
+<tr>
+<td>M10-05</td>
+<td>Enrollment Manager</td>
+<td>External</td>
+<td>Longer closure recorded on the home</td>
+<td>Closure 12/18–12/22 on the site</td>
+<td>Those days show C without re-entering them <span class="issue">Open issue: fails today: being fixed</span></td>
+</tr>
+<tr>
+<td>M10-06</td>
+<td>Enrollment Manager</td>
+<td>External</td>
+<td>Save</td>
+<td>After M10-02 to M10-04</td>
+<td>"Attendance saved"; month Ready to certify when no school day is blank</td>
+</tr>
+<tr>
+<td>M10-07</td>
+<td>Enrollment Manager</td>
+<td>External</td>
+<td>Certify a complete month</td>
+<td>Tick the box, <strong>Certify month</strong></td>
+<td>Status Certified; days locked</td>
+</tr>
+<tr>
+<td>M10-08</td>
+<td>Enrollment Manager</td>
+<td>External</td>
+<td>Child discharged mid-month</td>
+<td>Child with discharge date 12/17</td>
+<td>Days after 12/17 greyed; child gone from the next month</td>
+</tr>
+<tr>
+<td>M10-09</td>
+<td>Enrollment Manager</td>
+<td>External</td>
+<td>EDY child not on the attendance screen</td>
+<td>Home with a 3-K EDY child</td>
+<td>Only SDY children are listed; EDY attendance is not entered here <span class="issue">Open issue: fails today: being fixed</span></td>
+</tr>
+</tbody>
+</table></div><div class="pager"><a href="#m9">← Changes after enrollment</a><a href="#m11">Student screening →</a></div></section><section id="m11" data-t="Student screening" hidden><h2>Module 11. Student screening</h2><div class="meta"><div><b>Who</b>Vendor Admin <span class="ut">External</span><br>Student Screener (add-on) <span class="ut">External</span></div><div><b>Where</b>ECMS Portal</div></div><p><a href="https://prutech-solutions.github.io/ecms-user-guide/#m11">Open the user guide for this module →</a></p><div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>ID</th>
+<th>Who</th>
+<th>User type</th>
+<th>Test</th>
+<th>Test data</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M11-01</td>
+<td>System</td>
+<td>Automatic</td>
+<td>Screening created on enrollment submit</td>
+<td>Submit an enrollment</td>
+<td>Screening "Not Started" with a deadline</td>
+</tr>
+<tr>
+<td>M11-02</td>
+<td>Vendor Admin</td>
+<td>External</td>
+<td>Give the Student Screening module</td>
+<td>Tick Student Screening</td>
+<td>Access saved; the person sees the Student Screening tab</td>
+</tr>
+<tr>
+<td>M11-03</td>
+<td>Student Screener</td>
+<td>External</td>
+<td>Submit a Brigance screening</td>
+<td>Age 42 months, raw 78</td>
+<td>Shows "Within normal limits"; saved Result "Brigance - Above Cutoff" <span class="issue">Open issue: see defect W</span></td>
+</tr>
+<tr>
+<td>M11-04</td>
+<td>Student Screener</td>
+<td>External</td>
+<td>Brigance score in the delay range</td>
+<td>Low raw score</td>
+<td>Result "Brigance - Below Cutoff"</td>
+</tr>
+<tr>
+<td>M11-05</td>
+<td>Student Screener</td>
+<td>External</td>
+<td>ASQ-3 screening</td>
+<td>Area scores</td>
+<td>Each area shows its cutoff band; Result ASQ band</td>
+</tr>
+<tr>
+<td>M11-06</td>
+<td>Student Screener</td>
+<td>External</td>
+<td>ESI-3 screening</td>
+<td>Raw score</td>
+<td>Result ESI-3-OK / Rescreen / Refer</td>
+</tr>
+<tr>
+<td>M11-07</td>
+<td>Student Screener</td>
+<td>External</td>
+<td>Family opted out</td>
+<td>"No, Family Opt Out"</td>
+<td>Submitted without scores</td>
+</tr>
+<tr>
+<td>M11-08</td>
+<td>Student Screener</td>
+<td>External</td>
+<td>Save Draft and come back</td>
+<td>Partial form</td>
+<td>Status Drafted; answers kept</td>
+</tr>
+</tbody>
+</table></div><div class="pager"><a href="#m10">← Attendance</a><a href="#m12">Coaching logs →</a></div></section><section id="m12" data-t="Coaching logs" hidden><h2>Module 12. Coaching logs</h2><div class="meta"><div><b>Who</b>Education Specialist <span class="ut">External</span><br>Family Worker <span class="ut">External</span><br>Monitoring Specialist <span class="ut">External</span><br>Education Director <span class="ut">External</span></div><div><b>Where</b>ECMS Portal</div></div><p><a href="https://prutech-solutions.github.io/ecms-user-guide/#m12">Open the user guide for this module →</a></p><div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>ID</th>
+<th>Who</th>
+<th>User type</th>
+<th>Test</th>
+<th>Test data</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M12-01</td>
+<td>Education Specialist</td>
+<td>External</td>
+<td>Create an ES log</td>
+<td>Site QCQT, visit 12/16 9:30–11:00, focus Play-based Interactions, strategy Modeling</td>
+<td>Log saved as Draft; network and provider filled in</td>
+</tr>
+<tr>
+<td>M12-02</td>
+<td>Education Specialist</td>
+<td>External</td>
+<td>Find the site by provider name</td>
+<td>Type "Grant"</td>
+<td>The provider's home is offered</td>
+</tr>
+<tr>
+<td>M12-03</td>
+<td>Education Specialist</td>
+<td>External</td>
+<td>Complete the log</td>
+<td>Status Completed</td>
+<td>Status Completed; Education Director notified <span class="issue">Open issue: see Q20</span></td>
+</tr>
+<tr>
+<td>M12-04</td>
+<td>Family Worker</td>
+<td>External</td>
+<td>Create a Family Worker Contact Log</td>
+<td>Same site</td>
+<td>Family Worker form opens; log saved</td>
+</tr>
+<tr>
+<td>M12-05</td>
+<td>Family Worker</td>
+<td>External</td>
+<td>Create a Group Activity Log</td>
+<td>Activity date, participants</td>
+<td>Log saved</td>
+</tr>
+<tr>
+<td>M12-06</td>
+<td>Monitoring Specialist</td>
+<td>External</td>
+<td>Create a Monitoring Specialist Log</td>
+<td>Same site</td>
+<td>Monitoring form opens; log saved</td>
+</tr>
+<tr>
+<td>M12-07</td>
+<td>Education Director</td>
+<td>External</td>
+<td>Review the team's logs</td>
+<td>List view of network logs</td>
+<td>Sees ES, FW and MS logs for the network; can open and edit</td>
+</tr>
+<tr>
+<td>M12-08</td>
+<td>Education Specialist</td>
+<td>External</td>
+<td>Open another specialist's log</td>
+<td>Log by another ES</td>
+<td>As agreed with DOE (view only, or not visible)</td>
+</tr>
+</tbody>
+</table></div><div class="pager"><a href="#m11">← Student screening</a><a href="#m13">Incidents →</a></div></section><section id="m13" data-t="Incidents" hidden><h2>Module 13. Incidents</h2><div class="meta"><div><b>Who</b>Network staff <span class="ut">External</span><br>FCC Operations Team <span class="ut">Internal</span></div><div><b>Where</b>ECMS Portal (network) and ECMS FCC app (FCC Operations Team)</div></div><p><a href="https://prutech-solutions.github.io/ecms-user-guide/#m13">Open the user guide for this module →</a></p><div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>ID</th>
+<th>Who</th>
+<th>User type</th>
+<th>Test</th>
+<th>Test data</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M13-01</td>
+<td>Network staff</td>
+<td>External</td>
+<td>Report an incident with a child</td>
+<td>Site QCQT, child Theo Lindqvist, Student &amp; Family / Medical and Emergency Services</td>
+<td>Thank-you page with case number; case New</td>
+</tr>
+<tr>
+<td>M13-02</td>
+<td>Network staff</td>
+<td>External</td>
+<td>Category → Type → Concern lists</td>
+<td>Change category</td>
+<td>Type and Concern lists change to match</td>
+</tr>
+<tr>
+<td>M13-03</td>
+<td>Network staff</td>
+<td>External</td>
+<td>Record agency notice</td>
+<td>DOHMH, case # UAT-DOHMH-1217-01</td>
+<td>Agency details saved on the case</td>
+</tr>
+<tr>
+<td>M13-04</td>
+<td>Network staff</td>
+<td>External</td>
+<td>Attach a file</td>
+<td>Test PDF</td>
+<td>File shows on the case's Documents tab</td>
+</tr>
+<tr>
+<td>M13-05</td>
+<td>FCC Operations Team</td>
+<td>Internal</td>
+<td>Report an incident in ECMS FCC</td>
+<td>Site QCQT, any category</td>
+<td>Case created and listed under Incident Cases <span class="issue">Open issue: fails today: FCC Operations can't create incidents yet</span></td>
+</tr>
+<tr>
+<td>M13-06</td>
+<td>Network staff</td>
+<td>External</td>
+<td>Suspected abuse report</td>
+<td>Category Student &amp; Family, Type Abuse, Agency SCR</td>
+<td>Case created with higher escalation (confirm rule with DOE)</td>
+</tr>
+</tbody>
+</table></div><div class="pager"><a href="#m12">← Coaching logs</a><a href="#m15">Reports and dashboards →</a></div></section><section id="m15" data-t="Reports and dashboards" hidden><h2>Module 15. Reports and dashboards</h2><div class="meta"><div><b>Who</b>Every portal user (view) <span class="ut">External</span><br>Enrollment Manager <span class="ut">External</span><br>Vendor Admin <span class="ut">External</span><br>Network Director <span class="ut">External</span><br>FCC Data Team (DOE) <span class="ut">Internal</span><br>FCC Operations (DOE) <span class="ut">Internal</span></div><div><b>Where</b>ECMS Portal home page; ECMS FCC app (Dashboards, Reports)</div></div><p><a href="https://prutech-solutions.github.io/ecms-user-guide/#m15">Open the user guide for this module →</a></p><div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>ID</th>
+<th>Who</th>
+<th>User type</th>
+<th>Test</th>
+<th>Test data</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M15-01</td>
+<td>Enrollment Manager</td>
+<td>External</td>
+<td>Read home dashboard after Refresh</td>
+<td>Kevin Osei, Queens</td>
+<td>Counts match the network's own enrollments, attendance and screenings</td>
+</tr>
+<tr>
+<td>M15-02</td>
+<td>Enrollment Manager</td>
+<td>External</td>
+<td>Enrollments by status</td>
+<td>2 approved enrollments</td>
+<td>Chart shows "Approved - Registering: 2"</td>
+</tr>
+<tr>
+<td>M15-03</td>
+<td>Enrollment Manager</td>
+<td>External</td>
+<td>Active children</td>
+<td>A child at Enrolled</td>
+<td>Count 1 or more <span class="issue">Open issue: blocked until defect S is fixed</span></td>
+</tr>
+<tr>
+<td>M15-04</td>
+<td>Enrollment Manager</td>
+<td>External</td>
+<td>Overdue screenings tile</td>
+<td>Screening past due</td>
+<td>Count shows <span class="issue">Open issue: fails today: defect C</span></td>
+</tr>
+<tr>
+<td>M15-05</td>
+<td>Network Director</td>
+<td>External</td>
+<td>Read home dashboard</td>
+<td>Marcus Bell</td>
+<td>Shows only Queens data; no other network's numbers</td>
+</tr>
+<tr>
+<td>M15-06</td>
+<td>Any portal user</td>
+<td>External</td>
+<td>Open a report from a tile</td>
+<td>View Report</td>
+<td>Report opens in the portal with the same count</td>
+</tr>
+<tr>
+<td>M15-07</td>
+<td>FCC Data Team</td>
+<td>Internal</td>
+<td>FCC Network Health</td>
+<td>Refresh</td>
+<td>All four charts load across all networks</td>
+</tr>
+<tr>
+<td>M15-08</td>
+<td>FCC Data Team</td>
+<td>Internal</td>
+<td>Export a report</td>
+<td>FCC - Enrollments by Status</td>
+<td>File downloads</td>
+</tr>
+<tr>
+<td>M15-09</td>
+<td>FCC Operations</td>
+<td>Internal</td>
+<td>Same dashboard</td>
+<td>Daniel Reyes</td>
+<td>Same numbers as the Data Team</td>
+</tr>
+</tbody>
+</table></div><div class="pager"><a href="#m13">← Incidents</a><a href="#m16">Administration (DOE only) →</a></div></section><section id="m16" data-t="Administration (DOE only)" hidden><h2>Module 16. Administration (DOE only)</h2><div class="meta"><div><b>Who</b>FCC Data Team (DOE) <span class="ut">Internal</span><br>ECMS system administrators <span class="ut">Internal</span></div><div><b>Where</b>ECMS FCC app; Setup (view only for the FCC Data Team)</div></div><p><a href="https://prutech-solutions.github.io/ecms-user-guide/#m16">Open the user guide for this module →</a></p><div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>ID</th>
+<th>Who</th>
+<th>User type</th>
+<th>Test</th>
+<th>Test data</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M16-01</td>
+<td>FCC Data Team</td>
+<td>Internal</td>
+<td>View queues</td>
+<td>Setup → Queues</td>
+<td>List shows FCC queues; no Edit or Delete</td>
+</tr>
+<tr>
+<td>M16-02</td>
+<td>FCC Data Team</td>
+<td>Internal</td>
+<td>Open a queue's members</td>
+<td>FCCN Support Team</td>
+<td>Can see members <span class="issue">Open issue: confirm with DOE, Q25</span></td>
+</tr>
+<tr>
+<td>M16-03</td>
+<td>System admin</td>
+<td>Internal</td>
+<td>Add a DOE user to FCC Operations</td>
+<td>New test user</td>
+<td>User sees ECMS FCC app with Checklist Templates and Dashboards</td>
+</tr>
+<tr>
+<td>M16-04</td>
+<td>System admin</td>
+<td>Internal</td>
+<td>Add a user to a queue</td>
+<td>Incident Intake → FCCN Support Team</td>
+<td>New FCCN incidents appear in their queue list</td>
+</tr>
+<tr>
+<td>M16-05</td>
+<td>FCC Data Team</td>
+<td>Internal</td>
+<td>Enable a vendor account for the portal</td>
+<td>New vendor</td>
+<td>Allowed (Manage Partners), or route to support team (confirm)</td>
+</tr>
+</tbody>
+</table></div><div class="pager"><a href="#m15">← Reports and dashboards</a><span></span></div></section></main></div><div id="box" role="dialog" aria-label="Screenshot"><img alt=""></div>
+<script>
+{
+const secs=[...document.querySelectorAll('main section')];
+const links=[...document.querySelectorAll('nav a')];
+const fccn=document.getElementById('fccn'),cbo=document.getElementById('cbobtn'),lock=document.getElementById('cbo'),wrap=document.querySelector('.wrap');
+function show(){
+  const id=(location.hash||'#overview').slice(1);
+  const hit=secs.find(s=>s.id===id)||secs[0];
+  secs.forEach(s=>s.hidden=s!==hit);
+  links.forEach(a=>a.getAttribute('href')==='#'+hit.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  document.title=(hit.dataset.t?hit.dataset.t+' · ':'')+document.body.dataset.t;
+  if(location.hash)window.scrollTo(0,0);
+}
+function prog(isCbo){fccn.setAttribute('aria-pressed',!isCbo);cbo.setAttribute('aria-pressed',isCbo);lock.hidden=!isCbo;wrap.hidden=isCbo}
+fccn.addEventListener('click',()=>prog(false));cbo.addEventListener('click',()=>prog(true));
+addEventListener('hashchange',show);show();
+const box=document.getElementById('box'),bi=box.querySelector('img');
+document.addEventListener('click',e=>{if(e.target.matches('main img')){bi.src=e.target.src;bi.alt=e.target.alt;box.style.display='flex'}else if(box.contains(e.target))box.style.display='none'});
+addEventListener('keydown',e=>{if(e.key==='Escape')box.style.display='none'});
+}
+</script>
 </body></html>
