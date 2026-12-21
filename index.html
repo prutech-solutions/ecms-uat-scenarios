@@ -84,8 +84,8 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <ol><li>Sign in as the user in the <b>Who</b> column.</li>
 <li>Open the module in the user guide if you need the steps. Each module here links to its guide page.</li>
 <li>Do the test with the test data given, then compare what you see with the <b>Expected result</b>.</li>
-<li>Record Pass, Fail or Blocked with the scenario ID (for example M8-03) and, for a Fail, a screenshot and what you saw.</li></ol>
-<blockquote><p>The results form is still being set up. Until it is ready, send results to the ECMS QA team.</p></blockquote>
+<li>If the result doesn't match, press <b>Log defect</b> on that scenario's row. A form opens on the side of this page with the scenario, module and expected result already filled in. Say what you saw, add a screenshot, and press Submit. It goes straight to the ECMS QA team, and you stay on this page.</li>
+<li>For a problem that isn't tied to one scenario, use the pink <b>Log a defect</b> button at the bottom right.</li></ol>
 <h3>Scenarios per module</h3><div class="bars"><div><a href="#m1">1. Getting started</a><i style="width:54%"></i><span>7</span></div><div><a href="#m2">2. Setting up a vendor and its networks</a><i style="width:38%"></i><span>5</span></div><div><a href="#m3">3. Giving people access</a><i style="width:54%"></i><span>7</span></div><div><a href="#m4">4. Bringing a new provider into the network</a><i style="width:100%"></i><span>13</span></div><div><a href="#m5">5. Site staff</a><i style="width:38%"></i><span>5</span></div><div><a href="#m6">6. Contracts and seats</a><i style="width:77%"></i><span>10</span></div><div><a href="#m7">7. Calendars</a><i style="width:69%"></i><span>9</span></div><div><a href="#m8">8. Enrollments</a><i style="width:85%"></i><span>11</span></div><div><a href="#m9">9. Changes after enrollment</a><i style="width:62%"></i><span>8</span></div><div><a href="#m10">10. Attendance</a><i style="width:69%"></i><span>9</span></div><div><a href="#m11">11. Student screening</a><i style="width:62%"></i><span>8</span></div><div><a href="#m12">12. Coaching logs</a><i style="width:62%"></i><span>8</span></div><div><a href="#m13">13. Incidents</a><i style="width:46%"></i><span>6</span></div><div><a href="#m15">15. Reports and dashboards</a><i style="width:69%"></i><span>9</span></div><div><a href="#m16">16. Administration (DOE only)</a><i style="width:38%"></i><span>5</span></div></div></section><section id="m1" data-t="Getting started" hidden><h2>Module 1. Getting started</h2><div class="meta"><div><b>Who</b>Everyone <span class="ut">Both</span></div><div><b>Where</b>ECMS Portal (network staff); ECMS FCC app (DOE staff)</div></div><p><a href="https://prutech-solutions.github.io/ecms-user-guide/#m1">Open the user guide for this module →</a></p><div class="scroll"><table class="stack">
 <thead>
 <tr>
@@ -95,6 +95,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <th>Test</th>
 <th>Test data</th>
 <th>Expected result</th>
+<th>Defect</th>
 </tr>
 </thead>
 <tbody>
@@ -105,6 +106,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Sign in</td>
 <td>Valid username</td>
 <td>Portal home opens with the user's name at top right</td>
+<td><button type="button" class="bug" data-s="M1-01">Log defect</button></td>
 </tr>
 <tr>
 <td>M1-02</td>
@@ -113,6 +115,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Forgot password</td>
 <td>Username</td>
 <td>Reset email sent <span class="issue">Open issue: smdev: email off, finding F</span></td>
+<td><button type="button" class="bug" data-s="M1-02">Log defect</button></td>
 </tr>
 <tr>
 <td>M1-03</td>
@@ -121,6 +124,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Menu matches access</td>
 <td>Marcus Bell</td>
 <td>Only Network, Attendance and shared items; no Budgets <span class="issue">Open issue: fails today, finding 5</span></td>
+<td><button type="button" class="bug" data-s="M1-03">Log defect</button></td>
 </tr>
 <tr>
 <td>M1-04</td>
@@ -129,6 +133,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Menu matches access</td>
 <td>Tanya Brooks</td>
 <td>Coaching Log; no Contracts or Seat Management</td>
+<td><button type="button" class="bug" data-s="M1-04">Log defect</button></td>
 </tr>
 <tr>
 <td>M1-05</td>
@@ -137,6 +142,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Notifications</td>
 <td>An enrollment sent back by DOE (Module 8)</td>
 <td>Bell shows the notice; click opens the record</td>
+<td><button type="button" class="bug" data-s="M1-05">Log defect</button></td>
 </tr>
 <tr>
 <td>M1-06</td>
@@ -145,6 +151,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Open ECMS FCC</td>
 <td>App Launcher</td>
 <td>ECMS FCC home with the four work lists</td>
+<td><button type="button" class="bug" data-s="M1-06">Log defect</button></td>
 </tr>
 <tr>
 <td>M1-07</td>
@@ -153,6 +160,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Log out</td>
 <td>Name menu → Log out</td>
 <td>Back to the sign-in page</td>
+<td><button type="button" class="bug" data-s="M1-07">Log defect</button></td>
 </tr>
 </tbody>
 </table></div><div class="pager"><a href="#overview">← Overview</a><a href="#m2">Setting up a vendor and its networks →</a></div></section><section id="m2" data-t="Setting up a vendor and its networks" hidden><h2>Module 2. Setting up a vendor and its networks</h2><div class="meta"><div><b>Who</b>FCC Data Team (DOE) <span class="ut">Internal</span></div><div><b>Where</b>ECMS FCC app</div></div><p><a href="https://prutech-solutions.github.io/ecms-user-guide/#m2">Open the user guide for this module →</a></p><div class="scroll"><table class="stack">
@@ -164,6 +172,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <th>Test</th>
 <th>Test data</th>
 <th>Expected result</th>
+<th>Defect</th>
 </tr>
 </thead>
 <tbody>
@@ -174,6 +183,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Create a vendor</td>
 <td>Fictional name, test tax ID, (718) 555-01xx</td>
 <td>Saved; BOE Vendor Number assigned</td>
+<td><button type="button" class="bug" data-s="M2-01">Log defect</button></td>
 </tr>
 <tr>
 <td>M2-02</td>
@@ -182,6 +192,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Add a Queens network</td>
 <td>Queens; English, Spanish; 3-K SDY, 3-K EDY, 2-K EDFY</td>
 <td>Saved under the vendor's Networks; status Active</td>
+<td><button type="button" class="bug" data-s="M2-02">Log defect</button></td>
 </tr>
 <tr>
 <td>M2-03</td>
@@ -190,6 +201,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Add the Vendor Admin</td>
 <td>Staff contact</td>
 <td>Contact listed on the vendor</td>
+<td><button type="button" class="bug" data-s="M2-03">Log defect</button></td>
 </tr>
 <tr>
 <td>M2-04</td>
@@ -198,6 +210,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Give whole-vendor access</td>
 <td>Manage Access</td>
 <td>"Access saved"; contact shows ECMS Access</td>
+<td><button type="button" class="bug" data-s="M2-04">Log defect</button></td>
 </tr>
 <tr>
 <td>M2-05</td>
@@ -206,6 +219,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>First sign-in</td>
 <td>After login is turned on</td>
 <td>Sees Vendor, Sites, both networks</td>
+<td><button type="button" class="bug" data-s="M2-05">Log defect</button></td>
 </tr>
 </tbody>
 </table></div><div class="pager"><a href="#m1">← Getting started</a><a href="#m3">Giving people access →</a></div></section><section id="m3" data-t="Giving people access" hidden><h2>Module 3. Giving people access</h2><div class="meta"><div><b>Who</b>Vendor Admin <span class="ut">External</span><br>Network Director <span class="ut">External</span></div><div><b>Where</b>ECMS Portal</div></div><p><a href="https://prutech-solutions.github.io/ecms-user-guide/#m3">Open the user guide for this module →</a></p><p>Record each result as Pass, Fail or Blocked, with a comment, in the results sheet.</p>
@@ -218,6 +232,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <th>Test</th>
 <th>Test data</th>
 <th>Expected result</th>
+<th>Defect</th>
 </tr>
 </thead>
 <tbody>
@@ -228,6 +243,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Add a staff member with every field filled</td>
 <td>A new person, e.g. "Denise R. Carter", Family Worker, (718) 555-0181</td>
 <td>Contact is created under the vendor's <strong>Contacts</strong>, with the vendor's address filled in</td>
+<td><button type="button" class="bug" data-s="M3-01">Log defect</button></td>
 </tr>
 <tr>
 <td>M3-02</td>
@@ -236,6 +252,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Link the new staff member to a network</td>
 <td>Network: your Queens network</td>
 <td>The person appears under the network's <strong>Related Contacts</strong></td>
+<td><button type="button" class="bug" data-s="M3-02">Log defect</button></td>
 </tr>
 <tr>
 <td>M3-03</td>
@@ -244,6 +261,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Give network access: Family Worker</td>
 <td>Whole network (Queens) + Family Worker (FCC)</td>
 <td><strong>Access saved</strong>. Reopening <strong>Manage Access</strong> shows the same ticks and "Always included" items</td>
+<td><button type="button" class="bug" data-s="M3-03">Log defect</button></td>
 </tr>
 <tr>
 <td>M3-04</td>
@@ -252,6 +270,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Sign in and check the menu</td>
 <td>—</td>
 <td>The person sees only network items. <strong>Budgets</strong> and <strong>Invoices</strong> don't appear anywhere</td>
+<td><button type="button" class="bug" data-s="M3-04">Log defect</button></td>
 </tr>
 <tr>
 <td>M3-05</td>
@@ -260,6 +279,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Give access to a staff member linked to your network</td>
 <td>A Queens staff member</td>
 <td><strong>Manage Access</strong> opens for your network and saving shows <strong>Access saved</strong></td>
+<td><button type="button" class="bug" data-s="M3-05">Log defect</button></td>
 </tr>
 <tr>
 <td>M3-06</td>
@@ -268,6 +288,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Change access: add Monitoring Specialist (FCC)</td>
 <td>The person from M3-03</td>
 <td><strong>Access saved</strong>. After signing in again, the person can create Monitoring Specialist logs</td>
+<td><button type="button" class="bug" data-s="M3-06">Log defect</button></td>
 </tr>
 <tr>
 <td>M3-07</td>
@@ -276,6 +297,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Remove all access</td>
 <td>The person from M3-03</td>
 <td>After <strong>Remove all access</strong>, the person can no longer sign in to the portal</td>
+<td><button type="button" class="bug" data-s="M3-07">Log defect</button></td>
 </tr>
 </tbody>
 </table></div><div class="pager"><a href="#m2">← Setting up a vendor and its networks</a><a href="#m4">Bringing a new provider into the network →</a></div></section><section id="m4" data-t="Bringing a new provider into the network" hidden><h2>Module 4. Bringing a new provider into the network</h2><div class="meta"><div><b>Who</b>Network Director <span class="ut">External</span><br>Provider (applicant) <span class="ut">External</span><br>FCC Operations (DOE) <span class="ut">Internal</span></div><div><b>Where</b>ECMS Portal (network), public application form (provider), ECMS FCC app (DOE)</div></div><p><a href="https://prutech-solutions.github.io/ecms-user-guide/#m4">Open the user guide for this module →</a></p><p>Record each result as Pass, Fail or Blocked, with a comment, in the results sheet. Use made-up provider details (555-01xx phone numbers, a test email). Ask the DOE lead for a Site ID you can use.</p>
@@ -288,6 +310,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <th>Test</th>
 <th>Test data</th>
 <th>Expected result</th>
+<th>Defect</th>
 </tr>
 </thead>
 <tbody>
@@ -298,6 +321,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Invite a provider</td>
 <td>New provider name and test email; default expiry</td>
 <td>Invitation is saved with a number and status <strong>Sent</strong>; the provider gets an email with the link</td>
+<td><button type="button" class="bug" data-s="M4-01">Log defect</button></td>
 </tr>
 <tr>
 <td>M4-02</td>
@@ -306,6 +330,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Cancel an invitation</td>
 <td>An unused invitation; reason "Provider withdrew"</td>
 <td>Status <strong>Cancelled</strong>; the link no longer opens the form</td>
+<td><button type="button" class="bug" data-s="M4-02">Log defect</button></td>
 </tr>
 <tr>
 <td>M4-03</td>
@@ -314,6 +339,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Apply with every field filled</td>
 <td>Full details, 3-K EDY and 3-K SDY ages, license PDF</td>
 <td>Thank-you page; invitation shows <strong>Applied</strong>; application shows <strong>DOE Review</strong> with both files on <strong>Documents</strong></td>
+<td><button type="button" class="bug" data-s="M4-03">Log defect</button></td>
 </tr>
 <tr>
 <td>M4-04</td>
@@ -322,6 +348,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Send to Network</td>
 <td>Application from M4-03</td>
 <td>All three checks and the OCFS number are saved; status <strong>Network Affiliation</strong></td>
+<td><button type="button" class="bug" data-s="M4-04">Log defect</button></td>
 </tr>
 <tr>
 <td>M4-05</td>
@@ -330,6 +357,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Reject at DOE Review</td>
 <td>A second test application; reason "License not valid"</td>
 <td>Status <strong>Rejected</strong>, reason saved; the network can't act on it</td>
+<td><button type="button" class="bug" data-s="M4-05">Log defect</button></td>
 </tr>
 <tr>
 <td>M4-06</td>
@@ -338,6 +366,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Complete the PSI interview</td>
 <td>All tabs filled</td>
 <td><strong>PSI Completed</strong> ticked; the interview shows on the <strong>Related</strong> tab</td>
+<td><button type="button" class="bug" data-s="M4-06">Log defect</button></td>
 </tr>
 <tr>
 <td>M4-07</td>
@@ -346,6 +375,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Upload the signed affiliation agreement</td>
 <td>Sample PDF, type "Signed Affiliation Agreement (Network Director)"</td>
 <td>File listed on <strong>Documents</strong> with that type</td>
+<td><button type="button" class="bug" data-s="M4-07">Log defect</button></td>
 </tr>
 <tr>
 <td>M4-08</td>
@@ -354,6 +384,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Verify program details with seats</td>
 <td>3-K EDY 4, 3-K SDY 2</td>
 <td><strong>Network Verified</strong> ticked; two seat rows with those numbers</td>
+<td><button type="button" class="bug" data-s="M4-08">Log defect</button></td>
 </tr>
 <tr>
 <td>M4-09</td>
@@ -362,6 +393,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Submit to DOE</td>
 <td>Application from M4-08</td>
 <td>Status <strong>Ready for DOE Decision</strong></td>
+<td><button type="button" class="bug" data-s="M4-09">Log defect</button></td>
 </tr>
 <tr>
 <td>M4-10</td>
@@ -370,6 +402,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Send Back to Network</td>
 <td>Reason "Please re-check seat numbers"</td>
 <td>Status back to <strong>Network Affiliation</strong>; the reason shows on the network's <strong>Next Step</strong></td>
+<td><button type="button" class="bug" data-s="M4-10">Log defect</button></td>
 </tr>
 <tr>
 <td>M4-11</td>
@@ -378,6 +411,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Approve with a code LCGMS doesn't know</td>
 <td>A made-up code, e.g. QZZZ</td>
 <td>"LCGMS has no location with Site ID…"; nothing saved</td>
+<td><button type="button" class="bug" data-s="M4-11">Log defect</button></td>
 </tr>
 <tr>
 <td>M4-12</td>
@@ -386,6 +420,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Approve with a valid Site ID</td>
 <td>Code from the DOE lead</td>
 <td>Status <strong>Approved</strong>; provider, affiliation, FCC site and seats are created</td>
+<td><button type="button" class="bug" data-s="M4-12">Log defect</button></td>
 </tr>
 <tr>
 <td>M4-13</td>
@@ -394,6 +429,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Find the new provider</td>
 <td>Provider from M4-12</td>
 <td>The provider and site appear in the portal for your network</td>
+<td><button type="button" class="bug" data-s="M4-13">Log defect</button></td>
 </tr>
 </tbody>
 </table></div><div class="pager"><a href="#m3">← Giving people access</a><a href="#m5">Site staff →</a></div></section><section id="m5" data-t="Site staff" hidden><h2>Module 5. Site staff</h2><div class="meta"><div><b>Who</b>Network Director <span class="ut">External</span><br>FCC Operations Team (view) <span class="ut">Internal</span></div><div><b>Where</b>ECMS Portal (network), ECMS FCC app (DOE)</div></div><p><a href="https://prutech-solutions.github.io/ecms-user-guide/#m5">Open the user guide for this module →</a></p><div class="scroll"><table class="stack">
@@ -405,6 +441,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <th>Test</th>
 <th>Test data</th>
 <th>Expected result</th>
+<th>Defect</th>
 </tr>
 </thead>
 <tbody>
@@ -415,6 +452,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>See your network's homes</td>
 <td>—</td>
 <td><strong>Sites</strong> lists only homes of providers in your network</td>
+<td><button type="button" class="bug" data-s="M5-01">Log defect</button></td>
 </tr>
 <tr>
 <td>M5-02</td>
@@ -423,6 +461,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Open a new provider's home</td>
 <td>Provider approved in Module 4</td>
 <td><strong>Site Staff</strong> lists the provider as Site Contact</td>
+<td><button type="button" class="bug" data-s="M5-02">Log defect</button></td>
 </tr>
 <tr>
 <td>M5-03</td>
@@ -431,6 +470,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Add a new staff member with every field filled</td>
 <td>A new assistant, Instructional Staff, 25 UPK hours, 40 total</td>
 <td>Contact and Site Staff created; the person shows under <strong>Site Staff</strong></td>
+<td><button type="button" class="bug" data-s="M5-03">Log defect</button></td>
 </tr>
 <tr>
 <td>M5-04</td>
@@ -439,6 +479,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Mark a staff member as no longer working</td>
 <td>The person from M5-03; untick <strong>Active</strong></td>
 <td>Saved; the person shows as inactive</td>
+<td><button type="button" class="bug" data-s="M5-04">Log defect</button></td>
 </tr>
 <tr>
 <td>M5-05</td>
@@ -447,6 +488,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>View a home's staff in ECMS FCC</td>
 <td>Any FCCN home</td>
 <td>Staff list is shown (creating and editing staff: open issue, permissions being fixed)</td>
+<td><button type="button" class="bug" data-s="M5-05">Log defect</button></td>
 </tr>
 </tbody>
 </table></div><div class="pager"><a href="#m4">← Bringing a new provider into the network</a><a href="#m6">Contracts and seats →</a></div></section><section id="m6" data-t="Contracts and seats" hidden><h2>Module 6. Contracts and seats</h2><div class="meta"><div><b>Who</b>FCC Data Team (DOE) <span class="ut">Internal</span><br>Network Director <span class="ut">External</span><br>Vendor Admin (view) <span class="ut">External</span></div><div><b>Where</b>ECMS FCC app (DOE), ECMS Portal (network and vendor)</div></div><p><a href="https://prutech-solutions.github.io/ecms-user-guide/#m6">Open the user guide for this module →</a></p><p>Record each result as Pass, Fail or Blocked, with a comment, in the results sheet.</p>
@@ -459,6 +501,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <th>Test</th>
 <th>Test data</th>
 <th>Expected result</th>
+<th>Defect</th>
 </tr>
 </thead>
 <tbody>
@@ -469,6 +512,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Add a network contract with every field filled</td>
 <td>Your test network; 2-year term; sample RFP number and amount</td>
 <td>Contract created and listed under <strong>Network Contracts</strong></td>
+<td><button type="button" class="bug" data-s="M6-01">Log defect</button></td>
 </tr>
 <tr>
 <td>M6-02</td>
@@ -477,6 +521,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Add a school year with seats for the network's services</td>
 <td>3 seat types with quantity and cost per child</td>
 <td>Period and contract seats created; <strong>Total</strong> matches the sum of rows</td>
+<td><button type="button" class="bug" data-s="M6-02">Log defect</button></td>
 </tr>
 <tr>
 <td>M6-03</td>
@@ -485,6 +530,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Change a seat quantity</td>
 <td>Open the period, change one quantity</td>
 <td>Saved; Seat Management shows the new count</td>
+<td><button type="button" class="bug" data-s="M6-03">Log defect</button></td>
 </tr>
 <tr>
 <td>M6-04</td>
@@ -493,6 +539,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>View the contract in the portal</td>
 <td>—</td>
 <td>Contract, dates, amount and school years are shown; no Edit</td>
+<td><button type="button" class="bug" data-s="M6-04">Log defect</button></td>
 </tr>
 <tr>
 <td>M6-05</td>
@@ -501,6 +548,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>View the contract in the portal</td>
 <td>—</td>
 <td>The network's contract is listed <span class="issue">Open issue: see defect N</span></td>
+<td><button type="button" class="bug" data-s="M6-05">Log defect</button></td>
 </tr>
 <tr>
 <td>M6-06</td>
@@ -509,6 +557,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Open Seat Management</td>
 <td>—</td>
 <td>Totals match the contract; every affiliated provider has a row</td>
+<td><button type="button" class="bug" data-s="M6-06">Log defect</button></td>
 </tr>
 <tr>
 <td>M6-07</td>
@@ -517,6 +566,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Give seats to a provider</td>
 <td>3 seats of one type, with a reason</td>
 <td>"Moved 3…"; provider shows 0 of 3; History has the entry</td>
+<td><button type="button" class="bug" data-s="M6-07">Log defect</button></td>
 </tr>
 <tr>
 <td>M6-08</td>
@@ -525,6 +575,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Give more seats than are free</td>
 <td>Free + 1</td>
 <td>Save is off: "Only … seats are not given to anyone."</td>
+<td><button type="button" class="bug" data-s="M6-08">Log defect</button></td>
 </tr>
 <tr>
 <td>M6-09</td>
@@ -533,6 +584,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Take back seats</td>
 <td>1 seat back to "not given to anyone"</td>
 <td>Counts update; History shows "Took back 1…"</td>
+<td><button type="button" class="bug" data-s="M6-09">Log defect</button></td>
 </tr>
 <tr>
 <td>M6-10</td>
@@ -541,6 +593,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Move seats between two providers</td>
 <td>1 seat from provider A to provider B</td>
 <td>Both rows update; History shows the move</td>
+<td><button type="button" class="bug" data-s="M6-10">Log defect</button></td>
 </tr>
 </tbody>
 </table></div><div class="pager"><a href="#m5">← Site staff</a><a href="#m7">Calendars →</a></div></section><section id="m7" data-t="Calendars" hidden><h2>Module 7. Calendars</h2><div class="meta"><div><b>Who</b>Network Director <span class="ut">External</span><br>FCC Operations Team (DOE approval) <span class="ut">Internal</span></div><div><b>Where</b>ECMS Portal (network), ECMS FCC app (DOE)</div></div><p><a href="https://prutech-solutions.github.io/ecms-user-guide/#m7">Open the user guide for this module →</a></p><div class="scroll"><table class="stack">
@@ -552,6 +605,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <th>Test</th>
 <th>Test data</th>
 <th>Expected result</th>
+<th>Defect</th>
 </tr>
 </thead>
 <tbody>
@@ -562,6 +616,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Create a network calendar</td>
 <td>Your network, FY 2027</td>
 <td>Calendar created as Draft</td>
+<td><button type="button" class="bug" data-s="M7-01">Log defect</button></td>
 </tr>
 <tr>
 <td>M7-02</td>
@@ -570,6 +625,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Fill a valid year</td>
 <td>176 P (Sep–Jun), E for summer and recesses, 11 H, 4 PL</td>
 <td>All rules green</td>
+<td><button type="button" class="bug" data-s="M7-02">Log defect</button></td>
 </tr>
 <tr>
 <td>M7-03</td>
@@ -578,6 +634,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Break one calendar rule</td>
 <td>Add a 12th holiday (H)</td>
 <td>"EDY Holidays Max" turns red; Submit lists the problem and is blocked</td>
+<td><button type="button" class="bug" data-s="M7-03">Log defect</button></td>
 </tr>
 <tr>
 <td>M7-04</td>
@@ -586,6 +643,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Submit a valid calendar</td>
 <td>From M7-02</td>
 <td>Status Submitted; days locked; <strong>Recall</strong> shown</td>
+<td><button type="button" class="bug" data-s="M7-04">Log defect</button></td>
 </tr>
 <tr>
 <td>M7-05</td>
@@ -594,6 +652,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Recall a submitted calendar</td>
 <td>Click <strong>Recall</strong></td>
 <td>Back to Draft; days can be changed</td>
+<td><button type="button" class="bug" data-s="M7-05">Log defect</button></td>
 </tr>
 <tr>
 <td>M7-06</td>
@@ -602,6 +661,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Reject with a comment</td>
 <td>"Please add Lunar New Year"</td>
 <td>Status Rejected; network sees the comment and can fix and resubmit <span class="issue">Open issue: Q15: FCC Operations can't approve or reject yet</span></td>
+<td><button type="button" class="bug" data-s="M7-06">Log defect</button></td>
 </tr>
 <tr>
 <td>M7-07</td>
@@ -610,6 +670,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Approve</td>
 <td>Valid calendar</td>
 <td>Status Approved; days locked; provider homes show it on their <strong>Calendar</strong> tab</td>
+<td><button type="button" class="bug" data-s="M7-07">Log defect</button></td>
 </tr>
 <tr>
 <td>M7-08</td>
@@ -618,6 +679,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Approve a second calendar for the same year</td>
 <td>New calendar, same network and year</td>
 <td>The new one is Approved; the earlier one becomes Inactive</td>
+<td><button type="button" class="bug" data-s="M7-08">Log defect</button></td>
 </tr>
 <tr>
 <td>M7-09</td>
@@ -626,6 +688,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Create a calendar for one provider home</td>
 <td>From the site's <strong>Related</strong> → <strong>Calendars</strong></td>
 <td>Site calendar follows the same rules and approval; once approved, the home uses it instead of the network's</td>
+<td><button type="button" class="bug" data-s="M7-09">Log defect</button></td>
 </tr>
 </tbody>
 </table></div><div class="pager"><a href="#m6">← Contracts and seats</a><a href="#m8">Enrollments →</a></div></section><section id="m8" data-t="Enrollments" hidden><h2>Module 8. Enrollments</h2><div class="meta"><div><b>Who</b>Enrollment Manager (network) <span class="ut">External</span><br>Enrollment Specialist (DOE) <span class="ut">Internal</span></div><div><b>Where</b>ECMS Portal (network), ECMS FCC app (DOE)</div></div><p><a href="https://prutech-solutions.github.io/ecms-user-guide/#m8">Open the user guide for this module →</a></p><div class="scroll"><table class="stack">
@@ -637,6 +700,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <th>Test</th>
 <th>Test data</th>
 <th>Expected result</th>
+<th>Defect</th>
 </tr>
 </thead>
 <tbody>
@@ -647,6 +711,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Create a 3-K EDY enrollment</td>
 <td>New child born 2023, new parent, your provider home, first day on or before today</td>
 <td>Saved as Draft; child and parent records created</td>
+<td><button type="button" class="bug" data-s="M8-01">Log defect</button></td>
 </tr>
 <tr>
 <td>M8-02</td>
@@ -655,6 +720,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Check places left</td>
 <td>Choose a program and seat type</td>
 <td>"X of Y places left" matches the seats given to this provider home</td>
+<td><button type="button" class="bug" data-s="M8-02">Log defect</button></td>
 </tr>
 <tr>
 <td>M8-03</td>
@@ -663,6 +729,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>ACCIS check with valid numbers (EDY)</td>
 <td>Case 99001003, child 01</td>
 <td>"ACCIS eligibility verified"; status DOE Review</td>
+<td><button type="button" class="bug" data-s="M8-03">Log defect</button></td>
 </tr>
 <tr>
 <td>M8-04</td>
@@ -671,6 +738,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Submit an SDY enrollment</td>
 <td>3-K SDY, packet uploaded</td>
 <td>No ACCIS step; status DOE Review</td>
+<td><button type="button" class="bug" data-s="M8-04">Log defect</button></td>
 </tr>
 <tr>
 <td>M8-05</td>
@@ -679,6 +747,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Request changes</td>
 <td>Tick Proof of Birth, message "Please upload proof of birth"</td>
 <td>Status Needs Changes; network gets a bell notice and sees the message on the orange card</td>
+<td><button type="button" class="bug" data-s="M8-05">Log defect</button></td>
 </tr>
 <tr>
 <td>M8-06</td>
@@ -687,6 +756,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Fix and resubmit</td>
 <td>Upload Proof of Birth (type Hospital Records)</td>
 <td>Status DOE Review; DOE sees "Sent back by the Network/CBO"; the proof of birth type shows on the enrollment</td>
+<td><button type="button" class="bug" data-s="M8-06">Log defect</button></td>
 </tr>
 <tr>
 <td>M8-07</td>
@@ -695,6 +765,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Approve</td>
 <td>Enrollment from M8-04 or M8-06</td>
 <td>Status Approved - Registering, then Enrolled once OASIS (and ACCIS for EDY) succeed; child gets an OSIS number</td>
+<td><button type="button" class="bug" data-s="M8-07">Log defect</button></td>
 </tr>
 <tr>
 <td>M8-08</td>
@@ -703,6 +774,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>OASIS refuses the address</td>
 <td>Address "89-14 Parsons Boulevard"</td>
 <td>OASIS accepts Queens-style house numbers. (If refused: red card says what to fix; after fixing, <strong>Retry OASIS</strong> works)</td>
+<td><button type="button" class="bug" data-s="M8-08">Log defect</button></td>
 </tr>
 <tr>
 <td>M8-09</td>
@@ -711,6 +783,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>ACCIS posting (EDY)</td>
 <td>Approved EDY enrollment</td>
 <td>ACCIS posting succeeds; no red ACCIS card <span class="issue">Open issue: Q26: scenario to be clarified with DOE</span></td>
+<td><button type="button" class="bug" data-s="M8-09">Log defect</button></td>
 </tr>
 <tr>
 <td>M8-10</td>
@@ -719,6 +792,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Reject</td>
 <td>Enrollment in DOE Review, reason "Family moved out of NYC"</td>
 <td>Status Rejected; network sees the reason; nothing can be changed</td>
+<td><button type="button" class="bug" data-s="M8-10">Log defect</button></td>
 </tr>
 <tr>
 <td>M8-11</td>
@@ -727,6 +801,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>2-K child under 18 months</td>
 <td>2-K EDFY child who turns 18 months after the first day</td>
 <td>Status Waiting for 2nd Birthday until the child is 18 months old. A child who is already 18 months can enroll now (DOEECMS-2719)</td>
+<td><button type="button" class="bug" data-s="M8-11">Log defect</button></td>
 </tr>
 </tbody>
 </table></div><div class="pager"><a href="#m7">← Calendars</a><a href="#m9">Changes after enrollment →</a></div></section><section id="m9" data-t="Changes after enrollment" hidden><h2>Module 9. Changes after enrollment</h2><div class="meta"><div><b>Who</b>Enrollment Manager (network) <span class="ut">External</span><br>Enrollment Specialist (DOE) <span class="ut">Internal</span></div><div><b>Where</b>ECMS Portal (network), ECMS FCC app (DOE)</div></div><p><a href="https://prutech-solutions.github.io/ecms-user-guide/#m9">Open the user guide for this module →</a></p><div class="scroll"><table class="stack">
@@ -738,6 +813,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <th>Test</th>
 <th>Test data</th>
 <th>Expected result</th>
+<th>Defect</th>
 </tr>
 </thead>
 <tbody>
@@ -748,6 +824,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Change SDY to EDY</td>
 <td>ACCIS 99001004 / 01, effective 1/4/2027, comment</td>
 <td>Request Submitted; blue card on the enrollment; <strong>Request Change</strong> hidden</td>
+<td><button type="button" class="bug" data-s="M9-01">Log defect</button></td>
 </tr>
 <tr>
 <td>M9-02</td>
@@ -756,6 +833,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Discharge without the release letter</td>
 <td>Last day 12/17, Parent Request</td>
 <td>Blocked: "The Parental Letter of Release is missing"</td>
+<td><button type="button" class="bug" data-s="M9-02">Log defect</button></td>
 </tr>
 <tr>
 <td>M9-03</td>
@@ -764,6 +842,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Discharge with the letter</td>
 <td>Same, with PDF letter</td>
 <td>Request Submitted</td>
+<td><button type="button" class="bug" data-s="M9-03">Log defect</button></td>
 </tr>
 <tr>
 <td>M9-04</td>
@@ -772,6 +851,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Review a seat type change</td>
 <td>Request from M9-01</td>
 <td>Details match; no warning when the seat isn't full</td>
+<td><button type="button" class="bug" data-s="M9-04">Log defect</button></td>
 </tr>
 <tr>
 <td>M9-05</td>
@@ -780,6 +860,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Approve a seat type change</td>
 <td>Request from M9-01</td>
 <td>Request Approved; enrollment seat type EDY from 1/4/2027; network notified</td>
+<td><button type="button" class="bug" data-s="M9-05">Log defect</button></td>
 </tr>
 <tr>
 <td>M9-06</td>
@@ -788,6 +869,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Approve a discharge</td>
 <td>Request from M9-03</td>
 <td>Status Discharged; child off the roster after 12/17; seat freed</td>
+<td><button type="button" class="bug" data-s="M9-06">Log defect</button></td>
 </tr>
 <tr>
 <td>M9-07</td>
@@ -796,6 +878,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Reject a change request</td>
 <td>Any request, with a reason</td>
 <td>Request Rejected; enrollment unchanged; network sees the reason and can ask again</td>
+<td><button type="button" class="bug" data-s="M9-07">Log defect</button></td>
 </tr>
 <tr>
 <td>M9-08</td>
@@ -804,6 +887,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Discharge reason "Deceased"</td>
 <td>Reason Deceased</td>
 <td>Request Submitted (check whether a letter is still required)</td>
+<td><button type="button" class="bug" data-s="M9-08">Log defect</button></td>
 </tr>
 </tbody>
 </table></div><div class="pager"><a href="#m8">← Enrollments</a><a href="#m10">Attendance →</a></div></section><section id="m10" data-t="Attendance" hidden><h2>Module 10. Attendance</h2><div class="meta"><div><b>Who</b>Enrollment Manager (network) <span class="ut">External</span></div><div><b>Where</b>ECMS Portal</div></div><p><a href="https://prutech-solutions.github.io/ecms-user-guide/#m10">Open the user guide for this module →</a></p><div class="scroll"><table class="stack">
@@ -815,6 +899,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <th>Test</th>
 <th>Test data</th>
 <th>Expected result</th>
+<th>Defect</th>
 </tr>
 </thead>
 <tbody>
@@ -825,6 +910,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Open the month</td>
 <td>Site QCQT, December 2026</td>
 <td>Each approved SDY child listed; days before the first day greyed</td>
+<td><button type="button" class="bug" data-s="M10-01">Log defect</button></td>
 </tr>
 <tr>
 <td>M10-02</td>
@@ -833,6 +919,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Mark P and A</td>
 <td>12/14 P, 12/15 A</td>
 <td>Days show P and A, outlined until saved</td>
+<td><button type="button" class="bug" data-s="M10-02">Log defect</button></td>
 </tr>
 <tr>
 <td>M10-03</td>
@@ -841,6 +928,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Fill blanks as Present</td>
 <td>Remaining school days</td>
 <td>All blank school days show P</td>
+<td><button type="button" class="bug" data-s="M10-03">Log defect</button></td>
 </tr>
 <tr>
 <td>M10-04</td>
@@ -849,6 +937,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Mark the home closed</td>
 <td>12/18, reason Building/Facility Issue</td>
 <td>Every child C on 12/18</td>
+<td><button type="button" class="bug" data-s="M10-04">Log defect</button></td>
 </tr>
 <tr>
 <td>M10-05</td>
@@ -857,6 +946,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Longer closure recorded on the home</td>
 <td>Closure 12/18–12/22 on the site</td>
 <td>Those days show C without re-entering them <span class="issue">Open issue: fails today: being fixed</span></td>
+<td><button type="button" class="bug" data-s="M10-05">Log defect</button></td>
 </tr>
 <tr>
 <td>M10-06</td>
@@ -865,6 +955,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Save</td>
 <td>After M10-02 to M10-04</td>
 <td>"Attendance saved"; month Ready to certify when no school day is blank</td>
+<td><button type="button" class="bug" data-s="M10-06">Log defect</button></td>
 </tr>
 <tr>
 <td>M10-07</td>
@@ -873,6 +964,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Certify a complete month</td>
 <td>Tick the box, <strong>Certify month</strong></td>
 <td>Status Certified; days locked</td>
+<td><button type="button" class="bug" data-s="M10-07">Log defect</button></td>
 </tr>
 <tr>
 <td>M10-08</td>
@@ -881,6 +973,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Child discharged mid-month</td>
 <td>Child with discharge date 12/17</td>
 <td>Days after 12/17 greyed; child gone from the next month</td>
+<td><button type="button" class="bug" data-s="M10-08">Log defect</button></td>
 </tr>
 <tr>
 <td>M10-09</td>
@@ -889,6 +982,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>EDY child not on the attendance screen</td>
 <td>Home with a 3-K EDY child</td>
 <td>Only SDY children are listed; EDY attendance is not entered here <span class="issue">Open issue: fails today: being fixed</span></td>
+<td><button type="button" class="bug" data-s="M10-09">Log defect</button></td>
 </tr>
 </tbody>
 </table></div><div class="pager"><a href="#m9">← Changes after enrollment</a><a href="#m11">Student screening →</a></div></section><section id="m11" data-t="Student screening" hidden><h2>Module 11. Student screening</h2><div class="meta"><div><b>Who</b>Vendor Admin <span class="ut">External</span><br>Student Screener (add-on) <span class="ut">External</span></div><div><b>Where</b>ECMS Portal</div></div><p><a href="https://prutech-solutions.github.io/ecms-user-guide/#m11">Open the user guide for this module →</a></p><div class="scroll"><table class="stack">
@@ -900,6 +994,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <th>Test</th>
 <th>Test data</th>
 <th>Expected result</th>
+<th>Defect</th>
 </tr>
 </thead>
 <tbody>
@@ -910,6 +1005,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Screening created on enrollment submit</td>
 <td>Submit an enrollment</td>
 <td>Screening "Not Started" with a deadline</td>
+<td><button type="button" class="bug" data-s="M11-01">Log defect</button></td>
 </tr>
 <tr>
 <td>M11-02</td>
@@ -918,6 +1014,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Give the Student Screening module</td>
 <td>Tick Student Screening</td>
 <td>Access saved; the person sees the Student Screening tab</td>
+<td><button type="button" class="bug" data-s="M11-02">Log defect</button></td>
 </tr>
 <tr>
 <td>M11-03</td>
@@ -926,6 +1023,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Submit a Brigance screening</td>
 <td>Age 42 months, raw 78</td>
 <td>Shows "Within normal limits"; saved Result "Brigance - Above Cutoff" <span class="issue">Open issue: see defect W</span></td>
+<td><button type="button" class="bug" data-s="M11-03">Log defect</button></td>
 </tr>
 <tr>
 <td>M11-04</td>
@@ -934,6 +1032,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Brigance score in the delay range</td>
 <td>Low raw score</td>
 <td>Result "Brigance - Below Cutoff"</td>
+<td><button type="button" class="bug" data-s="M11-04">Log defect</button></td>
 </tr>
 <tr>
 <td>M11-05</td>
@@ -942,6 +1041,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>ASQ-3 screening</td>
 <td>Area scores</td>
 <td>Each area shows its cutoff band; Result ASQ band</td>
+<td><button type="button" class="bug" data-s="M11-05">Log defect</button></td>
 </tr>
 <tr>
 <td>M11-06</td>
@@ -950,6 +1050,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>ESI-3 screening</td>
 <td>Raw score</td>
 <td>Result ESI-3-OK / Rescreen / Refer</td>
+<td><button type="button" class="bug" data-s="M11-06">Log defect</button></td>
 </tr>
 <tr>
 <td>M11-07</td>
@@ -958,6 +1059,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Family opted out</td>
 <td>"No, Family Opt Out"</td>
 <td>Submitted without scores</td>
+<td><button type="button" class="bug" data-s="M11-07">Log defect</button></td>
 </tr>
 <tr>
 <td>M11-08</td>
@@ -966,6 +1068,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Save Draft and come back</td>
 <td>Partial form</td>
 <td>Status Drafted; answers kept</td>
+<td><button type="button" class="bug" data-s="M11-08">Log defect</button></td>
 </tr>
 </tbody>
 </table></div><div class="pager"><a href="#m10">← Attendance</a><a href="#m12">Coaching logs →</a></div></section><section id="m12" data-t="Coaching logs" hidden><h2>Module 12. Coaching logs</h2><div class="meta"><div><b>Who</b>Education Specialist <span class="ut">External</span><br>Family Worker <span class="ut">External</span><br>Monitoring Specialist <span class="ut">External</span><br>Education Director <span class="ut">External</span></div><div><b>Where</b>ECMS Portal</div></div><p><a href="https://prutech-solutions.github.io/ecms-user-guide/#m12">Open the user guide for this module →</a></p><div class="scroll"><table class="stack">
@@ -977,6 +1080,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <th>Test</th>
 <th>Test data</th>
 <th>Expected result</th>
+<th>Defect</th>
 </tr>
 </thead>
 <tbody>
@@ -987,6 +1091,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Create an ES log</td>
 <td>Site QCQT, visit 12/16 9:30–11:00, focus Play-based Interactions, strategy Modeling</td>
 <td>Log saved as Draft; network and provider filled in</td>
+<td><button type="button" class="bug" data-s="M12-01">Log defect</button></td>
 </tr>
 <tr>
 <td>M12-02</td>
@@ -995,6 +1100,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Find the site by provider name</td>
 <td>Type "Grant"</td>
 <td>The provider's home is offered</td>
+<td><button type="button" class="bug" data-s="M12-02">Log defect</button></td>
 </tr>
 <tr>
 <td>M12-03</td>
@@ -1003,6 +1109,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Complete the log</td>
 <td>Status Completed</td>
 <td>Status Completed; Education Director notified <span class="issue">Open issue: see Q20</span></td>
+<td><button type="button" class="bug" data-s="M12-03">Log defect</button></td>
 </tr>
 <tr>
 <td>M12-04</td>
@@ -1011,6 +1118,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Create a Family Worker Contact Log</td>
 <td>Same site</td>
 <td>Family Worker form opens; log saved</td>
+<td><button type="button" class="bug" data-s="M12-04">Log defect</button></td>
 </tr>
 <tr>
 <td>M12-05</td>
@@ -1019,6 +1127,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Create a Group Activity Log</td>
 <td>Activity date, participants</td>
 <td>Log saved</td>
+<td><button type="button" class="bug" data-s="M12-05">Log defect</button></td>
 </tr>
 <tr>
 <td>M12-06</td>
@@ -1027,6 +1136,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Create a Monitoring Specialist Log</td>
 <td>Same site</td>
 <td>Monitoring form opens; log saved</td>
+<td><button type="button" class="bug" data-s="M12-06">Log defect</button></td>
 </tr>
 <tr>
 <td>M12-07</td>
@@ -1035,6 +1145,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Review the team's logs</td>
 <td>List view of network logs</td>
 <td>Sees ES, FW and MS logs for the network; can open and edit</td>
+<td><button type="button" class="bug" data-s="M12-07">Log defect</button></td>
 </tr>
 <tr>
 <td>M12-08</td>
@@ -1043,6 +1154,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Open another specialist's log</td>
 <td>Log by another ES</td>
 <td>As agreed with DOE (view only, or not visible)</td>
+<td><button type="button" class="bug" data-s="M12-08">Log defect</button></td>
 </tr>
 </tbody>
 </table></div><div class="pager"><a href="#m11">← Student screening</a><a href="#m13">Incidents →</a></div></section><section id="m13" data-t="Incidents" hidden><h2>Module 13. Incidents</h2><div class="meta"><div><b>Who</b>Network staff <span class="ut">External</span><br>FCC Operations Team <span class="ut">Internal</span></div><div><b>Where</b>ECMS Portal (network) and ECMS FCC app (FCC Operations Team)</div></div><p><a href="https://prutech-solutions.github.io/ecms-user-guide/#m13">Open the user guide for this module →</a></p><div class="scroll"><table class="stack">
@@ -1054,6 +1166,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <th>Test</th>
 <th>Test data</th>
 <th>Expected result</th>
+<th>Defect</th>
 </tr>
 </thead>
 <tbody>
@@ -1064,6 +1177,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Report an incident with a child</td>
 <td>Site QCQT, child Theo Lindqvist, Student &amp; Family / Medical and Emergency Services</td>
 <td>Thank-you page with case number; case New</td>
+<td><button type="button" class="bug" data-s="M13-01">Log defect</button></td>
 </tr>
 <tr>
 <td>M13-02</td>
@@ -1072,6 +1186,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Category → Type → Concern lists</td>
 <td>Change category</td>
 <td>Type and Concern lists change to match</td>
+<td><button type="button" class="bug" data-s="M13-02">Log defect</button></td>
 </tr>
 <tr>
 <td>M13-03</td>
@@ -1080,6 +1195,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Record agency notice</td>
 <td>DOHMH, case # UAT-DOHMH-1217-01</td>
 <td>Agency details saved on the case</td>
+<td><button type="button" class="bug" data-s="M13-03">Log defect</button></td>
 </tr>
 <tr>
 <td>M13-04</td>
@@ -1088,6 +1204,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Attach a file</td>
 <td>Test PDF</td>
 <td>File shows on the case's Documents tab</td>
+<td><button type="button" class="bug" data-s="M13-04">Log defect</button></td>
 </tr>
 <tr>
 <td>M13-05</td>
@@ -1096,6 +1213,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Report an incident in ECMS FCC</td>
 <td>Site QCQT, any category</td>
 <td>Case created and listed under Incident Cases <span class="issue">Open issue: fails today: FCC Operations can't create incidents yet</span></td>
+<td><button type="button" class="bug" data-s="M13-05">Log defect</button></td>
 </tr>
 <tr>
 <td>M13-06</td>
@@ -1104,6 +1222,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Suspected abuse report</td>
 <td>Category Student &amp; Family, Type Abuse, Agency SCR</td>
 <td>Case created with higher escalation (confirm rule with DOE)</td>
+<td><button type="button" class="bug" data-s="M13-06">Log defect</button></td>
 </tr>
 </tbody>
 </table></div><div class="pager"><a href="#m12">← Coaching logs</a><a href="#m15">Reports and dashboards →</a></div></section><section id="m15" data-t="Reports and dashboards" hidden><h2>Module 15. Reports and dashboards</h2><div class="meta"><div><b>Who</b>Every portal user (view) <span class="ut">External</span><br>Enrollment Manager <span class="ut">External</span><br>Vendor Admin <span class="ut">External</span><br>Network Director <span class="ut">External</span><br>FCC Data Team (DOE) <span class="ut">Internal</span><br>FCC Operations (DOE) <span class="ut">Internal</span></div><div><b>Where</b>ECMS Portal home page; ECMS FCC app (Dashboards, Reports)</div></div><p><a href="https://prutech-solutions.github.io/ecms-user-guide/#m15">Open the user guide for this module →</a></p><div class="scroll"><table class="stack">
@@ -1115,6 +1234,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <th>Test</th>
 <th>Test data</th>
 <th>Expected result</th>
+<th>Defect</th>
 </tr>
 </thead>
 <tbody>
@@ -1125,6 +1245,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Read home dashboard after Refresh</td>
 <td>Kevin Osei, Queens</td>
 <td>Counts match the network's own enrollments, attendance and screenings</td>
+<td><button type="button" class="bug" data-s="M15-01">Log defect</button></td>
 </tr>
 <tr>
 <td>M15-02</td>
@@ -1133,6 +1254,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Enrollments by status</td>
 <td>2 approved enrollments</td>
 <td>Chart shows "Approved - Registering: 2"</td>
+<td><button type="button" class="bug" data-s="M15-02">Log defect</button></td>
 </tr>
 <tr>
 <td>M15-03</td>
@@ -1141,6 +1263,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Active children</td>
 <td>A child at Enrolled</td>
 <td>Count 1 or more <span class="issue">Open issue: blocked until defect S is fixed</span></td>
+<td><button type="button" class="bug" data-s="M15-03">Log defect</button></td>
 </tr>
 <tr>
 <td>M15-04</td>
@@ -1149,6 +1272,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Overdue screenings tile</td>
 <td>Screening past due</td>
 <td>Count shows <span class="issue">Open issue: fails today: defect C</span></td>
+<td><button type="button" class="bug" data-s="M15-04">Log defect</button></td>
 </tr>
 <tr>
 <td>M15-05</td>
@@ -1157,6 +1281,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Read home dashboard</td>
 <td>Marcus Bell</td>
 <td>Shows only Queens data; no other network's numbers</td>
+<td><button type="button" class="bug" data-s="M15-05">Log defect</button></td>
 </tr>
 <tr>
 <td>M15-06</td>
@@ -1165,6 +1290,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Open a report from a tile</td>
 <td>View Report</td>
 <td>Report opens in the portal with the same count</td>
+<td><button type="button" class="bug" data-s="M15-06">Log defect</button></td>
 </tr>
 <tr>
 <td>M15-07</td>
@@ -1173,6 +1299,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>FCC Network Health</td>
 <td>Refresh</td>
 <td>All four charts load across all networks</td>
+<td><button type="button" class="bug" data-s="M15-07">Log defect</button></td>
 </tr>
 <tr>
 <td>M15-08</td>
@@ -1181,6 +1308,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Export a report</td>
 <td>FCC - Enrollments by Status</td>
 <td>File downloads</td>
+<td><button type="button" class="bug" data-s="M15-08">Log defect</button></td>
 </tr>
 <tr>
 <td>M15-09</td>
@@ -1189,6 +1317,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Same dashboard</td>
 <td>Daniel Reyes</td>
 <td>Same numbers as the Data Team</td>
+<td><button type="button" class="bug" data-s="M15-09">Log defect</button></td>
 </tr>
 </tbody>
 </table></div><div class="pager"><a href="#m13">← Incidents</a><a href="#m16">Administration (DOE only) →</a></div></section><section id="m16" data-t="Administration (DOE only)" hidden><h2>Module 16. Administration (DOE only)</h2><div class="meta"><div><b>Who</b>FCC Data Team (DOE) <span class="ut">Internal</span><br>ECMS system administrators <span class="ut">Internal</span></div><div><b>Where</b>ECMS FCC app; Setup (view only for the FCC Data Team)</div></div><p><a href="https://prutech-solutions.github.io/ecms-user-guide/#m16">Open the user guide for this module →</a></p><div class="scroll"><table class="stack">
@@ -1200,6 +1329,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <th>Test</th>
 <th>Test data</th>
 <th>Expected result</th>
+<th>Defect</th>
 </tr>
 </thead>
 <tbody>
@@ -1210,6 +1340,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>View queues</td>
 <td>Setup → Queues</td>
 <td>List shows FCC queues; no Edit or Delete</td>
+<td><button type="button" class="bug" data-s="M16-01">Log defect</button></td>
 </tr>
 <tr>
 <td>M16-02</td>
@@ -1218,6 +1349,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Open a queue's members</td>
 <td>FCCN Support Team</td>
 <td>Can see members <span class="issue">Open issue: confirm with DOE, Q25</span></td>
+<td><button type="button" class="bug" data-s="M16-02">Log defect</button></td>
 </tr>
 <tr>
 <td>M16-03</td>
@@ -1226,6 +1358,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Add a DOE user to FCC Operations</td>
 <td>New test user</td>
 <td>User sees ECMS FCC app with Checklist Templates and Dashboards</td>
+<td><button type="button" class="bug" data-s="M16-03">Log defect</button></td>
 </tr>
 <tr>
 <td>M16-04</td>
@@ -1234,6 +1367,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Add a user to a queue</td>
 <td>Incident Intake → FCCN Support Team</td>
 <td>New FCCN incidents appear in their queue list</td>
+<td><button type="button" class="bug" data-s="M16-04">Log defect</button></td>
 </tr>
 <tr>
 <td>M16-05</td>
@@ -1242,9 +1376,51 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Enable a vendor account for the portal</td>
 <td>New vendor</td>
 <td>Allowed (Manage Partners), or route to support team (confirm)</td>
+<td><button type="button" class="bug" data-s="M16-05">Log defect</button></td>
 </tr>
 </tbody>
-</table></div><div class="pager"><a href="#m15">← Reports and dashboards</a><span></span></div></section></main></div><div id="box" role="dialog" aria-label="Screenshot"><img alt=""></div>
+</table></div><div class="pager"><a href="#m15">← Reports and dashboards</a><span></span></div></section></main></div><style>
+.bug{font:600 14px "Schibsted Grotesk",sans-serif;min-height:36px;padding:0 12px;border:2px solid var(--pinkink);background:var(--pink);color:var(--pinkink);cursor:pointer;white-space:nowrap}
+.bug:hover{background:var(--pinkink);color:var(--bg)}
+.bug:focus-visible,#dfab:focus-visible,#df button:focus-visible{outline:3px solid var(--gdeep);outline-offset:2px}
+#dfab{position:fixed;right:20px;bottom:20px;z-index:8;font:700 16px "Schibsted Grotesk",sans-serif;min-height:48px;padding:0 20px;border:0;background:var(--pinkink);color:var(--bg);box-shadow:0 6px 18px rgb(0 0 0 / .25);cursor:pointer}
+#df{position:fixed;inset:0;z-index:10;background:rgb(0 0 0 / .6);display:flex;align-items:stretch;justify-content:flex-end}
+#df .pn{background:var(--bg);color:var(--ink);width:min(720px,100%);display:flex;flex-direction:column;box-shadow:-8px 0 30px rgb(0 0 0 / .3)}
+#df .hd{padding:14px 18px;background:var(--green);color:#04140d;display:flex;gap:12px;align-items:center}
+#df .hd b{font-size:19px;flex:1}
+#df .hd button{font:600 15px "Schibsted Grotesk",sans-serif;min-height:40px;padding:0 14px;border:2px solid #04140d;background:transparent;color:#04140d;cursor:pointer}
+#df .me{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 18px;background:var(--panel);font-size:13px}
+#df .me label{display:flex;flex-direction:column;gap:2px}
+#df .me input{font:15px "Schibsted Grotesk",sans-serif;padding:6px 8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+#df .me p{grid-column:1/-1;margin:0;color:var(--soft)}
+#df iframe{flex:1;border:0;width:100%;background:#fff}
+@media(max-width:600px){#df .me{grid-template-columns:minmax(0,1fr)}.bug{min-height:44px}}
+</style>
+<button type="button" id="dfab">Log a defect</button>
+<div id="df" hidden role="dialog" aria-modal="true" aria-labelledby="dft"><div class="pn">
+<div class="hd"><b id="dft">Log a defect</b><button type="button" id="dfx">Close</button></div>
+<div class="me"><label>Your name<input id="dfn" autocomplete="name"></label><label>Your email<input id="dfe" type="email" autocomplete="email"></label><label>Your role<input id="dfr" placeholder="e.g. Enrollment Manager"></label>
+<p>Filled in for you each time. The form below goes straight to the ECMS QA team. Add a screenshot at the bottom, then press Submit. You stay on this page.</p></div>
+<iframe id="dff" title="ECMS UAT defect form"></iframe></div></div>
+<script>
+{
+const FORM='https://app.smartsheet.com/b/form/01a14086ae7974408b9562c9df8233ef';
+const df=document.getElementById('df'),ff=document.getElementById('dff'),me={n:'dfn',e:'dfe',r:'dfr'};
+let ctx={},last=null;
+const val=k=>document.getElementById(me[k]).value.trim();
+for(const k in me){const el=document.getElementById(me[k]);el.value=localStorage.getItem('uat-'+k)||'';el.addEventListener('change',()=>{localStorage.setItem('uat-'+k,el.value.trim());load()})}
+function load(){const q=new URLSearchParams();q.set('Submitter',val('n'));q.set('Email',val('e'));q.set('Tester Role',val('r')||ctx.who||'');
+ q.set('Module',ctx.mod||'FCCN Other');if(ctx.id){q.set('Scenario ID',ctx.id);q.set('Result','Fail');q.set('Expected Outcome',ctx.exp||'')}else q.set('Scenario ID','None');
+ q.set('Type','Bug');ff.src=FORM+'?'+q.toString().replace(/\+/g,'%20')}
+function open(c,btn){ctx=c;last=btn;document.getElementById('dft').textContent=c.id?'Log a defect for '+c.id:'Log a defect';load();df.hidden=false;document.body.style.overflow='hidden';document.getElementById(val('n')?'dfx':'dfn').focus()}
+function close(){df.hidden=true;ff.src='about:blank';document.body.style.overflow='';last&&last.focus()}
+function modOf(sec){const h=sec&&sec.querySelector('h2');const m=h&&h.textContent.match(/^Module (\d+)\. (.*)$/);return m?'FCCN '+m[1]+'. '+m[2]:'FCCN Other'}
+document.addEventListener('click',e=>{const b=e.target.closest('.bug');if(b){const tr=b.closest('tr'),c=tr.cells;open({id:b.dataset.s,who:c[1].textContent.trim(),exp:c[c.length-2].textContent.trim(),mod:modOf(b.closest('section'))},b);return}
+ if(e.target.id==='dfab'){const sec=[...document.querySelectorAll('main section')].find(s=>!s.hidden);open({mod:sec&&sec.id!=='overview'?modOf(sec):'FCCN Other'},e.target)}
+ else if(e.target.id==='dfx'||e.target===df)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!df.hidden)close()});
+}
+</script><div id="box" role="dialog" aria-label="Screenshot"><img alt=""></div>
 <script>
 {
 const secs=[...document.querySelectorAll('main section')];
