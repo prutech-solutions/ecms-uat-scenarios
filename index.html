@@ -70,15 +70,17 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <header class="band"><div class="in"><div>
 <h1>ECMS FCC UAT scripts</h1><p>Family Child Care Networks (FCCN) release. 120 scenarios to test, each with the user, test data and expected result.</p>
 <div class="prog" role="group" aria-label="Program"><button id="fccn" aria-pressed="true">FCCN</button><button id="cbobtn" aria-pressed="false">CBO</button></div>
-</div><div class="draft"><b>Review draft · 12/20/2026</b>Items marked <span class="issue">Open issue</span> fail today or are being confirmed with DOE. Expect them to change.</div></div></header>
+</div><div class="draft"><b>Review draft · 12/22/2026</b>Items marked <span class="issue">Open issue</span> fail today or are being confirmed with DOE. Expect them to change.</div></div></header>
 <div class="band" style="padding-top:0"><div class="locked" id="cbo" hidden><b>CBO: coming in a later release.</b><br>This release covers Family Child Care Networks (FCCN) only. CBO content will open here when it is added.</div></div><div class="wrap"><nav aria-label="Modules"><ol><li><a href="#overview"><span>·</span>Overview</a></li><li><a href="#m1"><span>1</span>Getting started<small>7</small></a></li><li><a href="#m2"><span>2</span>Setting up a vendor and its networks<small>5</small></a></li><li><a href="#m3"><span>3</span>Giving people access<small>7</small></a></li><li><a href="#m4"><span>4</span>Bringing a new provider into the network<small>13</small></a></li><li><a href="#m5"><span>5</span>Site staff<small>5</small></a></li><li><a href="#m6"><span>6</span>Contracts and seats<small>10</small></a></li><li><a href="#m7"><span>7</span>Calendars<small>9</small></a></li><li><a href="#m8"><span>8</span>Enrollments<small>11</small></a></li><li><a href="#m9"><span>9</span>Changes after enrollment<small>8</small></a></li><li><a href="#m10"><span>10</span>Attendance<small>9</small></a></li><li><a href="#m11"><span>11</span>Student screening<small>8</small></a></li><li><a href="#m12"><span>12</span>Coaching logs<small>8</small></a></li><li><a href="#m13"><span>13</span>Incidents<small>6</small></a></li><li><a href="#m14"><span>14</span>Reports and dashboards<small>9</small></a></li><li><a href="#m15"><span>15</span>Administration (DOE only)<small>5</small></a></li></ol></nav><main><section id="overview" data-t="">
 <h2>120 test scenarios across 15 modules</h2>
 <p>Each scenario is one thing to try and the result you should see. Run them as the user named in the <b>Who</b> column, in module order, because later modules use the records made in earlier ones (vendor → provider home → seats → enrollment → attendance).</p>
+<p><b>One exception to the order:</b> run M6-01 and M6-02 (network contract and seats) before M4-08.</p>
 <p><b>User type</b> says whether the user is <b>Internal</b> (DOE staff, ECMS FCC app) or <b>External</b> (vendor and network staff, ECMS Portal). In the first round, internal testers run both, signing in as the external users too.</p>
 <h3>Test data</h3>
 <ul><li>Create your own records as you go (vendor, network, provider, enrollments), using made-up names.</li>
 <li>ACCIS case and child numbers, and LCGMS Site IDs, will be given to you. They must match the test lists, so don't make them up.</li>
 <li>Enrollments for discharge testing will be loaded ahead of time.</li>
+<li>The test system sends real emails. For made-up people, use an email address you own or one ending in <b>@example.com</b>.</li>
 <li>Never enter a real Social Security, birth certificate or tax ID number.</li></ul>
 <h3>How to run a scenario</h3>
 <ol><li>Sign in as the user in the <b>Who</b> column.</li>
@@ -117,7 +119,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>External</td>
 <td>Forgot password</td>
 <td>Username</td>
-<td>Reset email sent <span class="issue">Open issue: smdev: email off, finding F</span></td>
+<td>Reset email sent to the user's email address</td>
 <td><span class="rb"><button type="button" class="bug pass" data-k="pass" data-s="M1-02" aria-label="Pass for M1-02">Pass</button><button type="button" class="bug fail" data-k="fail" data-s="M1-02" aria-label="Fail for M1-02">Fail</button><button type="button" class="bug fb" data-k="fb" data-s="M1-02" aria-label="Feedback for M1-02">Feedback</button></span></td>
 </tr>
 <tr>
@@ -126,7 +128,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>External</td>
 <td>Menu matches access</td>
 <td>Marcus Bell</td>
-<td>Only Network, Attendance and shared items; no Budgets <span class="issue">Open issue: fails today, finding 5</span></td>
+<td>Vendor, Sites, Enrollments and Attendance, plus Contracts and Seat Management under <strong>More</strong>. No Budgets or Invoices <span class="issue">Open issue: fails today: Budgets still shows</span></td>
 <td><span class="rb"><button type="button" class="bug pass" data-k="pass" data-s="M1-03" aria-label="Pass for M1-03">Pass</button><button type="button" class="bug fail" data-k="fail" data-s="M1-03" aria-label="Fail for M1-03">Fail</button><button type="button" class="bug fb" data-k="fb" data-s="M1-03" aria-label="Feedback for M1-03">Feedback</button></span></td>
 </tr>
 <tr>
@@ -135,7 +137,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>External</td>
 <td>Menu matches access</td>
 <td>Tanya Brooks</td>
-<td>Coaching Log; no Contracts or Seat Management</td>
+<td>Coaching Log, plus Contracts and Seat Management (view only). No Budgets or Invoices</td>
 <td><span class="rb"><button type="button" class="bug pass" data-k="pass" data-s="M1-04" aria-label="Pass for M1-04">Pass</button><button type="button" class="bug fail" data-k="fail" data-s="M1-04" aria-label="Fail for M1-04">Fail</button><button type="button" class="bug fb" data-k="fb" data-s="M1-04" aria-label="Feedback for M1-04">Feedback</button></span></td>
 </tr>
 <tr>
@@ -272,7 +274,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>External</td>
 <td>Sign in and check the menu</td>
 <td>—</td>
-<td>The person sees only network items. <strong>Budgets</strong> and <strong>Invoices</strong> don't appear anywhere</td>
+<td>The person sees their own network's records. <strong>Budgets</strong> and <strong>Invoices</strong> don't appear anywhere</td>
 <td><span class="rb"><button type="button" class="bug pass" data-k="pass" data-s="M3-04" aria-label="Pass for M3-04">Pass</button><button type="button" class="bug fail" data-k="fail" data-s="M3-04" aria-label="Fail for M3-04">Fail</button><button type="button" class="bug fb" data-k="fb" data-s="M3-04" aria-label="Feedback for M3-04">Feedback</button></span></td>
 </tr>
 <tr>
@@ -323,7 +325,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>External</td>
 <td>Invite a provider</td>
 <td>New provider name and test email; default expiry</td>
-<td>Invitation is saved with a number and status <strong>Sent</strong>; the provider gets an email with the link</td>
+<td>Invitation is saved with a number and status <strong>Waiting</strong>; the provider gets an email with the link</td>
 <td><span class="rb"><button type="button" class="bug pass" data-k="pass" data-s="M4-01" aria-label="Pass for M4-01">Pass</button><button type="button" class="bug fail" data-k="fail" data-s="M4-01" aria-label="Fail for M4-01">Fail</button><button type="button" class="bug fb" data-k="fb" data-s="M4-01" aria-label="Feedback for M4-01">Feedback</button></span></td>
 </tr>
 <tr>
@@ -376,7 +378,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Network Director</td>
 <td>External</td>
 <td>Upload the signed affiliation agreement</td>
-<td>Sample PDF, type "Signed Affiliation Agreement (Network Director)"</td>
+<td>Sample PDF, type "Signed Affiliation Agreement"</td>
 <td>File listed on <strong>Documents</strong> with that type</td>
 <td><span class="rb"><button type="button" class="bug pass" data-k="pass" data-s="M4-07" aria-label="Pass for M4-07">Pass</button><button type="button" class="bug fail" data-k="fail" data-s="M4-07" aria-label="Fail for M4-07">Fail</button><button type="button" class="bug fb" data-k="fb" data-s="M4-07" aria-label="Feedback for M4-07">Feedback</button></span></td>
 </tr>
@@ -385,7 +387,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Network Director</td>
 <td>External</td>
 <td>Verify program details with seats</td>
-<td>3-K EDY 4, 3-K SDY 2</td>
+<td>3-K EDY 4, 3-K SDY 2. The network needs a contract with seats first, so run M6-01 and M6-02 before this one</td>
 <td><strong>Network Verified</strong> ticked; two seat rows with those numbers</td>
 <td><span class="rb"><button type="button" class="bug pass" data-k="pass" data-s="M4-08" aria-label="Pass for M4-08">Pass</button><button type="button" class="bug fail" data-k="fail" data-s="M4-08" aria-label="Fail for M4-08">Fail</button><button type="button" class="bug fb" data-k="fb" data-s="M4-08" aria-label="Feedback for M4-08">Feedback</button></span></td>
 </tr>
@@ -480,7 +482,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Network Director</td>
 <td>External</td>
 <td>Mark a staff member as no longer working</td>
-<td>The person from M5-03; untick <strong>Active</strong></td>
+<td>The person from M5-03. If the page lists documents needed (for example Study Plan), upload them first, then untick <strong>Active</strong></td>
 <td>Saved; the person shows as inactive</td>
 <td><span class="rb"><button type="button" class="bug pass" data-k="pass" data-s="M5-04" aria-label="Pass for M5-04">Pass</button><button type="button" class="bug fail" data-k="fail" data-s="M5-04" aria-label="Fail for M5-04">Fail</button><button type="button" class="bug fb" data-k="fb" data-s="M5-04" aria-label="Feedback for M5-04">Feedback</button></span></td>
 </tr>
@@ -490,7 +492,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Internal</td>
 <td>View a home's staff in ECMS FCC</td>
 <td>Any FCCN home</td>
-<td>Staff list is shown (creating and editing staff: open issue, permissions being fixed)</td>
+<td>Staff list is shown, with a <strong>New</strong> button to add staff</td>
 <td><span class="rb"><button type="button" class="bug pass" data-k="pass" data-s="M5-05" aria-label="Pass for M5-05">Pass</button><button type="button" class="bug fail" data-k="fail" data-s="M5-05" aria-label="Fail for M5-05">Fail</button><button type="button" class="bug fb" data-k="fb" data-s="M5-05" aria-label="Feedback for M5-05">Feedback</button></span></td>
 </tr>
 </tbody>
@@ -550,7 +552,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>External</td>
 <td>View the contract in the portal</td>
 <td>—</td>
-<td>The network's contract is listed <span class="issue">Open issue: see defect N</span></td>
+<td>The network's contract is listed; other networks' contracts are not</td>
 <td><span class="rb"><button type="button" class="bug pass" data-k="pass" data-s="M6-05" aria-label="Pass for M6-05">Pass</button><button type="button" class="bug fail" data-k="fail" data-s="M6-05" aria-label="Fail for M6-05">Fail</button><button type="button" class="bug fb" data-k="fb" data-s="M6-05" aria-label="Feedback for M6-05">Feedback</button></span></td>
 </tr>
 <tr>
@@ -663,7 +665,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Internal</td>
 <td>Reject with a comment</td>
 <td>"Please add Lunar New Year"</td>
-<td>Status Rejected; network sees the comment and can fix and resubmit <span class="issue">Open issue: Q15: FCC Operations can't approve or reject yet</span></td>
+<td>Status Rejected; network sees the comment and can fix and resubmit</td>
 <td><span class="rb"><button type="button" class="bug pass" data-k="pass" data-s="M7-06" aria-label="Pass for M7-06">Pass</button><button type="button" class="bug fail" data-k="fail" data-s="M7-06" aria-label="Fail for M7-06">Fail</button><button type="button" class="bug fb" data-k="fb" data-s="M7-06" aria-label="Feedback for M7-06">Feedback</button></span></td>
 </tr>
 <tr>
@@ -730,7 +732,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Enrollment Manager</td>
 <td>External</td>
 <td>ACCIS check with valid numbers (EDY)</td>
-<td>Case 99001003, child 01</td>
+<td>An unused ACCIS case and child number from the list you were given</td>
 <td>"ACCIS eligibility verified"; status DOE Review</td>
 <td><span class="rb"><button type="button" class="bug pass" data-k="pass" data-s="M8-03" aria-label="Pass for M8-03">Pass</button><button type="button" class="bug fail" data-k="fail" data-s="M8-03" aria-label="Fail for M8-03">Fail</button><button type="button" class="bug fb" data-k="fb" data-s="M8-03" aria-label="Feedback for M8-03">Feedback</button></span></td>
 </tr>
@@ -758,7 +760,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>External</td>
 <td>Fix and resubmit</td>
 <td>Upload Proof of Birth (type Hospital Records)</td>
-<td>Status DOE Review; DOE sees "Sent back by the Network/CBO"; the proof of birth type shows on the enrollment</td>
+<td>Status DOE Review; DOE sees "Sent back by the Network/CBO"; the proof of birth type shows on the enrollment <span class="issue">Open issue: fails today: the type stays blank</span></td>
 <td><span class="rb"><button type="button" class="bug pass" data-k="pass" data-s="M8-06" aria-label="Pass for M8-06">Pass</button><button type="button" class="bug fail" data-k="fail" data-s="M8-06" aria-label="Fail for M8-06">Fail</button><button type="button" class="bug fb" data-k="fb" data-s="M8-06" aria-label="Feedback for M8-06">Feedback</button></span></td>
 </tr>
 <tr>
@@ -784,8 +786,8 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Enrollment Specialist</td>
 <td>Internal</td>
 <td>ACCIS posting (EDY)</td>
-<td>Approved EDY enrollment</td>
-<td>ACCIS posting succeeds; no red ACCIS card <span class="issue">Open issue: Q26: scenario to be clarified with DOE</span></td>
+<td>Approved EDY enrollment, at a provider that has its ACCIS Provider and Program Numbers</td>
+<td>ACCIS posting succeeds; no red ACCIS card <span class="issue">Open issue: blocked until the test provider has ACCIS numbers</span></td>
 <td><span class="rb"><button type="button" class="bug pass" data-k="pass" data-s="M8-09" aria-label="Pass for M8-09">Pass</button><button type="button" class="bug fail" data-k="fail" data-s="M8-09" aria-label="Fail for M8-09">Fail</button><button type="button" class="bug fb" data-k="fb" data-s="M8-09" aria-label="Feedback for M8-09">Feedback</button></span></td>
 </tr>
 <tr>
@@ -825,7 +827,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Enrollment Manager</td>
 <td>External</td>
 <td>Change SDY to EDY</td>
-<td>ACCIS 99001004 / 01, effective 1/4/2027, comment</td>
+<td>An unused ACCIS case and child number from the list you were given, effective 1/4/2027, comment</td>
 <td>Request Submitted; blue card on the enrollment; <strong>Request Change</strong> hidden</td>
 <td><span class="rb"><button type="button" class="bug pass" data-k="pass" data-s="M9-01" aria-label="Pass for M9-01">Pass</button><button type="button" class="bug fail" data-k="fail" data-s="M9-01" aria-label="Fail for M9-01">Fail</button><button type="button" class="bug fb" data-k="fb" data-s="M9-01" aria-label="Feedback for M9-01">Feedback</button></span></td>
 </tr>
@@ -834,7 +836,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Enrollment Manager</td>
 <td>External</td>
 <td>Discharge without the release letter</td>
-<td>Last day 12/17, Parent Request</td>
+<td>Last day on or after the child's first day, Parent Request</td>
 <td>Blocked: "The Parental Letter of Release is missing"</td>
 <td><span class="rb"><button type="button" class="bug pass" data-k="pass" data-s="M9-02" aria-label="Pass for M9-02">Pass</button><button type="button" class="bug fail" data-k="fail" data-s="M9-02" aria-label="Fail for M9-02">Fail</button><button type="button" class="bug fb" data-k="fb" data-s="M9-02" aria-label="Feedback for M9-02">Feedback</button></span></td>
 </tr>
@@ -862,7 +864,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Internal</td>
 <td>Approve a seat type change</td>
 <td>Request from M9-01</td>
-<td>Request Approved; enrollment seat type EDY from 1/4/2027; network notified</td>
+<td>Request Approved; enrollment seat type EDY from 1/4/2027; network notified <span class="issue">Open issue: fails today: the seat type changes right away</span></td>
 <td><span class="rb"><button type="button" class="bug pass" data-k="pass" data-s="M9-05" aria-label="Pass for M9-05">Pass</button><button type="button" class="bug fail" data-k="fail" data-s="M9-05" aria-label="Fail for M9-05">Fail</button><button type="button" class="bug fb" data-k="fb" data-s="M9-05" aria-label="Feedback for M9-05">Feedback</button></span></td>
 </tr>
 <tr>
@@ -871,7 +873,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Internal</td>
 <td>Approve a discharge</td>
 <td>Request from M9-03</td>
-<td>Status Discharged; child off the roster after 12/17; seat freed</td>
+<td>Status Discharged; child off the roster after the last day; seat freed</td>
 <td><span class="rb"><button type="button" class="bug pass" data-k="pass" data-s="M9-06" aria-label="Pass for M9-06">Pass</button><button type="button" class="bug fail" data-k="fail" data-s="M9-06" aria-label="Fail for M9-06">Fail</button><button type="button" class="bug fb" data-k="fb" data-s="M9-06" aria-label="Feedback for M9-06">Feedback</button></span></td>
 </tr>
 <tr>
@@ -911,7 +913,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Enrollment Manager</td>
 <td>External</td>
 <td>Open the month</td>
-<td>Site QCQT, December 2026</td>
+<td>Your provider home (for example QDHW), December 2026</td>
 <td>Each approved SDY child listed; days before the first day greyed</td>
 <td><span class="rb"><button type="button" class="bug pass" data-k="pass" data-s="M10-01" aria-label="Pass for M10-01">Pass</button><button type="button" class="bug fail" data-k="fail" data-s="M10-01" aria-label="Fail for M10-01">Fail</button><button type="button" class="bug fb" data-k="fb" data-s="M10-01" aria-label="Feedback for M10-01">Feedback</button></span></td>
 </tr>
@@ -920,8 +922,8 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Enrollment Manager</td>
 <td>External</td>
 <td>Mark P and A</td>
-<td>12/14 P, 12/15 A</td>
-<td>Days show P and A, outlined until saved</td>
+<td>Two school days on or after the child's first day</td>
+<td>One day shows P and the other A, outlined until saved</td>
 <td><span class="rb"><button type="button" class="bug pass" data-k="pass" data-s="M10-02" aria-label="Pass for M10-02">Pass</button><button type="button" class="bug fail" data-k="fail" data-s="M10-02" aria-label="Fail for M10-02">Fail</button><button type="button" class="bug fb" data-k="fb" data-s="M10-02" aria-label="Feedback for M10-02">Feedback</button></span></td>
 </tr>
 <tr>
@@ -938,8 +940,8 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Enrollment Manager</td>
 <td>External</td>
 <td>Mark the home closed</td>
-<td>12/18, reason Building/Facility Issue</td>
-<td>Every child C on 12/18</td>
+<td>Another school day, reason Building/Facility Issue</td>
+<td>Every child shows C on that day</td>
 <td><span class="rb"><button type="button" class="bug pass" data-k="pass" data-s="M10-04" aria-label="Pass for M10-04">Pass</button><button type="button" class="bug fail" data-k="fail" data-s="M10-04" aria-label="Fail for M10-04">Fail</button><button type="button" class="bug fb" data-k="fb" data-s="M10-04" aria-label="Feedback for M10-04">Feedback</button></span></td>
 </tr>
 <tr>
@@ -947,7 +949,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Enrollment Manager</td>
 <td>External</td>
 <td>Longer closure recorded on the home</td>
-<td>Closure 12/18–12/22 on the site</td>
+<td>A closure of several days on the site</td>
 <td>Those days show C without re-entering them <span class="issue">Open issue: fails today: being fixed</span></td>
 <td><span class="rb"><button type="button" class="bug pass" data-k="pass" data-s="M10-05" aria-label="Pass for M10-05">Pass</button><button type="button" class="bug fail" data-k="fail" data-s="M10-05" aria-label="Fail for M10-05">Fail</button><button type="button" class="bug fb" data-k="fb" data-s="M10-05" aria-label="Feedback for M10-05">Feedback</button></span></td>
 </tr>
@@ -974,8 +976,8 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Enrollment Manager</td>
 <td>External</td>
 <td>Child discharged mid-month</td>
-<td>Child with discharge date 12/17</td>
-<td>Days after 12/17 greyed; child gone from the next month</td>
+<td>A child discharged in Module 9</td>
+<td>Days after the last day greyed; child gone from the next month</td>
 <td><span class="rb"><button type="button" class="bug pass" data-k="pass" data-s="M10-08" aria-label="Pass for M10-08">Pass</button><button type="button" class="bug fail" data-k="fail" data-s="M10-08" aria-label="Fail for M10-08">Fail</button><button type="button" class="bug fb" data-k="fb" data-s="M10-08" aria-label="Feedback for M10-08">Feedback</button></span></td>
 </tr>
 <tr>
@@ -984,7 +986,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>External</td>
 <td>EDY child not on the attendance screen</td>
 <td>Home with a 3-K EDY child</td>
-<td>Only SDY children are listed; EDY attendance is not entered here <span class="issue">Open issue: fails today: being fixed</span></td>
+<td>Only SDY children are listed; EDY attendance is not entered here</td>
 <td><span class="rb"><button type="button" class="bug pass" data-k="pass" data-s="M10-09" aria-label="Pass for M10-09">Pass</button><button type="button" class="bug fail" data-k="fail" data-s="M10-09" aria-label="Fail for M10-09">Fail</button><button type="button" class="bug fb" data-k="fb" data-s="M10-09" aria-label="Feedback for M10-09">Feedback</button></span></td>
 </tr>
 </tbody>
@@ -1025,7 +1027,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>External</td>
 <td>Submit a Brigance screening</td>
 <td>Age 42 months, raw 78</td>
-<td>Shows "Within normal limits"; saved Result "Brigance - Above Cutoff" <span class="issue">Open issue: see defect W</span></td>
+<td>Shows "Within normal limits"; saved Result "Brigance - Above Cutoff" <span class="issue">Open issue: failed in an earlier test: the saved Result said "Close to Cutoff"</span></td>
 <td><span class="rb"><button type="button" class="bug pass" data-k="pass" data-s="M11-03" aria-label="Pass for M11-03">Pass</button><button type="button" class="bug fail" data-k="fail" data-s="M11-03" aria-label="Fail for M11-03">Fail</button><button type="button" class="bug fb" data-k="fb" data-s="M11-03" aria-label="Feedback for M11-03">Feedback</button></span></td>
 </tr>
 <tr>
@@ -1092,7 +1094,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Education Specialist</td>
 <td>External</td>
 <td>Create an ES log</td>
-<td>Site QCQT, visit 12/16 9:30–11:00, focus Play-based Interactions, strategy Modeling</td>
+<td>Your provider home (for example QDHW), a recent visit date, 9:30–11:00, focus Play-based Interactions, strategy Modeling</td>
 <td>Log saved as Draft; network and provider filled in</td>
 <td><span class="rb"><button type="button" class="bug pass" data-k="pass" data-s="M12-01" aria-label="Pass for M12-01">Pass</button><button type="button" class="bug fail" data-k="fail" data-s="M12-01" aria-label="Fail for M12-01">Fail</button><button type="button" class="bug fb" data-k="fb" data-s="M12-01" aria-label="Feedback for M12-01">Feedback</button></span></td>
 </tr>
@@ -1111,7 +1113,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>External</td>
 <td>Complete the log</td>
 <td>Status Completed</td>
-<td>Status Completed; Education Director notified <span class="issue">Open issue: see Q20</span></td>
+<td>Status Completed; Education Director notified by email</td>
 <td><span class="rb"><button type="button" class="bug pass" data-k="pass" data-s="M12-03" aria-label="Pass for M12-03">Pass</button><button type="button" class="bug fail" data-k="fail" data-s="M12-03" aria-label="Fail for M12-03">Fail</button><button type="button" class="bug fb" data-k="fb" data-s="M12-03" aria-label="Feedback for M12-03">Feedback</button></span></td>
 </tr>
 <tr>
@@ -1156,7 +1158,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>External</td>
 <td>Open another specialist's log</td>
 <td>Log by another ES</td>
-<td>As agreed with DOE (view only, or not visible)</td>
+<td>Can open it. Whether they can also edit it is to be confirmed with DOE</td>
 <td><span class="rb"><button type="button" class="bug pass" data-k="pass" data-s="M12-08" aria-label="Pass for M12-08">Pass</button><button type="button" class="bug fail" data-k="fail" data-s="M12-08" aria-label="Fail for M12-08">Fail</button><button type="button" class="bug fb" data-k="fb" data-s="M12-08" aria-label="Feedback for M12-08">Feedback</button></span></td>
 </tr>
 </tbody>
@@ -1178,7 +1180,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Network staff</td>
 <td>External</td>
 <td>Report an incident with a child</td>
-<td>Site QCQT, child Theo Lindqvist, Student &amp; Family / Medical and Emergency Services</td>
+<td>Your provider home (for example QDHW), a child enrolled there, Student &amp; Family / Medical and Emergency Services</td>
 <td>Thank-you page with case number; case New</td>
 <td><span class="rb"><button type="button" class="bug pass" data-k="pass" data-s="M13-01" aria-label="Pass for M13-01">Pass</button><button type="button" class="bug fail" data-k="fail" data-s="M13-01" aria-label="Fail for M13-01">Fail</button><button type="button" class="bug fb" data-k="fb" data-s="M13-01" aria-label="Feedback for M13-01">Feedback</button></span></td>
 </tr>
@@ -1214,8 +1216,8 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>FCC Operations Team</td>
 <td>Internal</td>
 <td>Report an incident in ECMS FCC</td>
-<td>Site QCQT, any category</td>
-<td>Case created and listed under Incident Cases <span class="issue">Open issue: fails today: FCC Operations can't create incidents yet</span></td>
+<td><strong>Incident Reports</strong> → <strong>New</strong>; your provider home, any category</td>
+<td>Case created and listed under <strong>Incident Reports</strong></td>
 <td><span class="rb"><button type="button" class="bug pass" data-k="pass" data-s="M13-05" aria-label="Pass for M13-05">Pass</button><button type="button" class="bug fail" data-k="fail" data-s="M13-05" aria-label="Fail for M13-05">Fail</button><button type="button" class="bug fb" data-k="fb" data-s="M13-05" aria-label="Feedback for M13-05">Feedback</button></span></td>
 </tr>
 <tr>
@@ -1224,7 +1226,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>External</td>
 <td>Suspected abuse report</td>
 <td>Category Student &amp; Family, Type Abuse, Agency SCR</td>
-<td>Case created with higher escalation (confirm rule with DOE)</td>
+<td>Case created with higher escalation <span class="issue">Open issue: rule to be confirmed with DOE</span></td>
 <td><span class="rb"><button type="button" class="bug pass" data-k="pass" data-s="M13-06" aria-label="Pass for M13-06">Pass</button><button type="button" class="bug fail" data-k="fail" data-s="M13-06" aria-label="Fail for M13-06">Fail</button><button type="button" class="bug fb" data-k="fb" data-s="M13-06" aria-label="Feedback for M13-06">Feedback</button></span></td>
 </tr>
 </tbody>
@@ -1255,8 +1257,8 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Enrollment Manager</td>
 <td>External</td>
 <td>Enrollments by status</td>
-<td>2 approved enrollments</td>
-<td>Chart shows "Approved - Registering: 2"</td>
+<td>—</td>
+<td>After <strong>Refresh</strong>, the chart's counts match the network's Enrollments list</td>
 <td><span class="rb"><button type="button" class="bug pass" data-k="pass" data-s="M14-02" aria-label="Pass for M14-02">Pass</button><button type="button" class="bug fail" data-k="fail" data-s="M14-02" aria-label="Fail for M14-02">Fail</button><button type="button" class="bug fb" data-k="fb" data-s="M14-02" aria-label="Feedback for M14-02">Feedback</button></span></td>
 </tr>
 <tr>
@@ -1265,7 +1267,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>External</td>
 <td>Active children</td>
 <td>A child at Enrolled</td>
-<td>Count 1 or more <span class="issue">Open issue: blocked until defect S is fixed</span></td>
+<td>Count 1 or more</td>
 <td><span class="rb"><button type="button" class="bug pass" data-k="pass" data-s="M14-03" aria-label="Pass for M14-03">Pass</button><button type="button" class="bug fail" data-k="fail" data-s="M14-03" aria-label="Fail for M14-03">Fail</button><button type="button" class="bug fb" data-k="fb" data-s="M14-03" aria-label="Feedback for M14-03">Feedback</button></span></td>
 </tr>
 <tr>
@@ -1274,7 +1276,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>External</td>
 <td>Overdue screenings tile</td>
 <td>Screening past due</td>
-<td>Count shows <span class="issue">Open issue: fails today: defect C</span></td>
+<td>A count shows (0 if none are past due)</td>
 <td><span class="rb"><button type="button" class="bug pass" data-k="pass" data-s="M14-04" aria-label="Pass for M14-04">Pass</button><button type="button" class="bug fail" data-k="fail" data-s="M14-04" aria-label="Fail for M14-04">Fail</button><button type="button" class="bug fb" data-k="fb" data-s="M14-04" aria-label="Feedback for M14-04">Feedback</button></span></td>
 </tr>
 <tr>
@@ -1351,7 +1353,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Internal</td>
 <td>Open a queue's members</td>
 <td>FCCN Support Team</td>
-<td>Can see members <span class="issue">Open issue: confirm with DOE, Q25</span></td>
+<td>Can see members <span class="issue">Open issue: to be confirmed with DOE</span></td>
 <td><span class="rb"><button type="button" class="bug pass" data-k="pass" data-s="M15-02" aria-label="Pass for M15-02">Pass</button><button type="button" class="bug fail" data-k="fail" data-s="M15-02" aria-label="Fail for M15-02">Fail</button><button type="button" class="bug fb" data-k="fb" data-s="M15-02" aria-label="Feedback for M15-02">Feedback</button></span></td>
 </tr>
 <tr>
@@ -1378,7 +1380,7 @@ td:first-child{white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid va
 <td>Internal</td>
 <td>Enable a vendor account for the portal</td>
 <td>New vendor</td>
-<td>Allowed (Manage Partners), or route to support team (confirm)</td>
+<td>Allowed (Manage Partners), or route to support team <span class="issue">Open issue: to be confirmed with DOE</span></td>
 <td><span class="rb"><button type="button" class="bug pass" data-k="pass" data-s="M15-05" aria-label="Pass for M15-05">Pass</button><button type="button" class="bug fail" data-k="fail" data-s="M15-05" aria-label="Fail for M15-05">Fail</button><button type="button" class="bug fb" data-k="fb" data-s="M15-05" aria-label="Feedback for M15-05">Feedback</button></span></td>
 </tr>
 </tbody>
